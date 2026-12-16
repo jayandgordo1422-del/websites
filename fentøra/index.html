@@ -1,797 +1,1518 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FENTØRA.COM — Premium Fortnite Accounts & Instant Delivery</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         :root {
-            color-scheme: dark;
+            --bg-primary: #090d16;
+            --bg-secondary: #0e1424;
+            --bg-card: #131b31;
+            --bg-card-hover: #192443;
+            --border-color: rgba(56, 128, 255, 0.15);
+            --border-hover: rgba(56, 128, 255, 0.4);
+            --accent: #2563eb;
+            --accent-glow: rgba(37, 99, 235, 0.35);
+            --accent-light: #3b82f6;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+            --success: #10b981;
+            --success-glow: rgba(16, 185, 129, 0.2);
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --font: 'Plus Jakarta Sans', sans-serif;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font);
+            -webkit-font-smoothing: antialiased;
+        }
+
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #07090e;
-            color: #f1f5f9;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
             overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
         }
-        .font-mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #07090e;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #334155;
-        }
-        .glass-panel {
-            background: rgba(13, 17, 23, 0.75);
+
+        /* NAVBAR */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 13, 22, 0.85);
             backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.875rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
-        .glow-blue {
-            box-shadow: 0 0 40px -10px rgba(59, 130, 246, 0.25);
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
         }
-        .glow-cyan {
-            box-shadow: 0 0 30px -5px rgba(6, 182, 212, 0.3);
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--accent), var(--success));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px var(--accent-glow);
         }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 0.8; }
+
+        .brand-logo svg {
+            width: 20px;
+            height: 20px;
+            color: white;
         }
-        .animate-pulse-glow {
-            animation: pulseGlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
         }
+
+        .nav-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.5rem 0.875rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+            transform: translateY(-1px);
+        }
+
+        .cart-btn-badge {
+            background: var(--accent);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.1rem 0.4rem;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 3rem 2rem 1.5rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* CONTROLS (Search & Filters) */
+        .controls-container {
+            max-width: 1200px;
+            margin: 0 auto 2rem;
+            padding: 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .search-box input {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-light);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 0.875rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-dim);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.25rem;
+        }
+
+        .cat-tab {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .cat-tab:hover, .cat-tab.active {
+            background: var(--accent);
+            border-color: var(--accent-light);
+            color: white;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 0.875rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 36px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: .3s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 2px;
+            bottom: 2px;
+            background-color: var(--text-muted);
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+            border-color: var(--accent-light);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(16px);
+            background-color: white;
+        }
+
+        /* MAIN CONTENT / CATALOG */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* PRODUCT CARD (Matching Screenshots Style) */
         .product-card {
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            position: relative;
         }
+
         .product-card:hover {
+            border-color: var(--border-hover);
             transform: translateY(-4px);
-            border-color: rgba(59, 130, 246, 0.35);
-            box-shadow: 0 12px 30px -10px rgba(59, 130, 246, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px var(--accent-glow);
+        }
+
+        .card-banner {
+            height: 140px;
+            background: linear-gradient(135deg, #0d1b3e 0%, #162a56 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .card-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 40%, rgba(19, 27, 49, 0.95));
+        }
+
+        .card-badge-top {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(9, 13, 22, 0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--accent-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .card-content {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-pricing {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .card-old-price {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            text-decoration: line-through;
+        }
+
+        .card-stock {
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.875rem;
+        }
+
+        .stock-in {
+            color: var(--success);
+        }
+
+        .stock-out {
+            color: var(--danger);
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 1.25rem;
+            color: var(--text-main);
+            flex: 1;
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.5rem;
+        }
+
+        .btn-buy {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.7rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: var(--transition);
+        }
+
+        .btn-buy:hover:not(:disabled) {
+            background: var(--accent-light);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .btn-buy:disabled {
+            background: var(--bg-secondary);
+            color: var(--text-dim);
+            border: 1px solid var(--border-color);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .btn-cart-icon {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.7rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .btn-cart-icon:hover:not(:disabled) {
+            background: var(--bg-card-hover);
+            border-color: var(--border-hover);
+        }
+
+        .btn-cart-icon:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* TRUST / REVIEWS / FAQ SECTION */
+        .features-section {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .feature-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(37, 99, 235, 0.1);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-light);
+        }
+
+        .feature-box h3 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .feature-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* FAQ SECTION */
+        .faq-section {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .faq-title {
+            text-align: center;
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+        }
+
+        .faq-item {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-question {
+            padding: 1rem 1.25rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .faq-answer {
+            padding: 0 1.25rem 1rem 1.25rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question svg {
+            transform: rotate(180deg);
+        }
+
+        .faq-question svg {
+            transition: transform 0.25s ease;
+            width: 18px;
+            height: 18px;
+            color: var(--text-dim);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem 2rem;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--text-main);
+        }
+
+        .footer-copy {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            text-align: center;
+        }
+
+        /* MODAL OVERLAYS & SLIDE-OUT DRAWERS */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 7, 14, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border-color);
+            z-index: 1100;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        }
+
+        .drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .drawer-footer {
+            padding: 1.25rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-primary);
+        }
+
+        /* CART & CHECKOUT STYLES */
+        .cart-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            padding: 0.25rem 0.5rem;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .qty-btn:hover {
+            background: var(--bg-card-hover);
+        }
+
+        .qty-val {
+            padding: 0 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .checkout-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-light);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pay-method-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .pay-method-card.selected {
+            border-color: var(--accent);
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--accent-light);
+        }
+
+        /* ADMIN DASHBOARD MODAL */
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 900px;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+        }
+
+        .admin-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .admin-sidebar {
+            width: 220px;
+            background: var(--bg-primary);
+            border-right: 1px solid var(--border-color);
+            padding: 1.5rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .admin-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .admin-tab:hover, .admin-tab.active {
+            background: var(--bg-card);
+            color: var(--text-main);
+        }
+
+        .admin-tab.active {
+            border-left: 3px solid var(--accent);
+        }
+
+        .admin-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .admin-pane {
+            display: none;
+        }
+
+        .admin-pane.active {
+            display: block;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .stat-card span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .stat-card h3 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-top: 0.25rem;
+            color: var(--text-main);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            background: var(--bg-primary);
+        }
+
+        tr:hover td {
+            background: var(--bg-card);
+        }
+
+        /* TOAST NOTIFICATION */
+        #toast-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.875rem 1.25rem;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            pointer-events: auto;
+            animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--danger); }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* SUCCESS ORDER MODAL */
+        .delivery-box {
+            background: var(--bg-primary);
+            border: 1px solid var(--success);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            margin-top: 1rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            word-break: break-all;
+            color: var(--success);
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        @media (max-width: 768px) {
+            .controls-container { flex-direction: column; align-items: stretch; }
+            .category-tabs { width: 100%; }
+            .admin-layout { flex-direction: column; }
+            .admin-sidebar { width: 100%; flex-direction: row; overflow-x: auto; }
+            .admin-tab { white-space: nowrap; border-left: none; border-bottom: 3px solid transparent; }
+            .admin-tab.active { border-left: none; border-bottom-color: var(--accent); }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
+<body>
 
-    <!-- Background Ambient Glows -->
-    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[350px] bg-gradient-to-b from-blue-600/15 via-cyan-500/5 to-transparent blur-[120px] pointer-events-none -z-10 animate-pulse-glow"></div>
-    <div class="fixed bottom-0 right-0 w-[600px] h-[600px] bg-indigo-600/10 blur-[150px] pointer-events-none -z-10"></div>
-
-    <!-- NAVBAR -->
-    <header class="sticky top-0 z-40 w-full border-b border-white/10 glass-panel">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand -->
-            <a href="#" onclick="switchView('store')" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 p-[1px] shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-                    <div class="w-full h-full bg-[#0a0f1d] rounded-xl flex items-center justify-center">
-                        <i class="fa-solid fa-cube text-cyan-400 text-lg"></i>
-                    </div>
-                </div>
-                <div>
-                    <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-cyan-400 bg-clip-text text-transparent">FENTØRA</span>
-                    <span class="text-xs font-semibold text-cyan-400 block tracking-widest uppercase">.COM</span>
-                </div>
-            </a>
-
-            <!-- Nav Links (Desktop) -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                <a href="#products" onclick="switchView('store')" class="hover:text-cyan-400 transition-colors">Products</a>
-                <a href="#reviews" class="hover:text-cyan-400 transition-colors">Reviews</a>
-                <a href="#faq" class="hover:text-cyan-400 transition-colors">FAQ</a>
-                <a href="#" onclick="openTrustModal(event)" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/20 transition-all">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span>Verified Shop</span>
-                </a>
-            </nav>
-
-            <!-- Actions -->
-            <div class="flex items-center gap-3">
-                <!-- Cart Button -->
-                <button onclick="toggleCart()" class="relative flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-sm font-semibold transition-all">
-                    <i class="fa-solid fa-cart-shopping text-cyan-400"></i>
-                    <span class="hidden sm:inline">Cart</span>
-                    <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-cyan-500 text-black text-xs font-bold flex items-center justify-center shadow-lg shadow-cyan-500/50">0</span>
-                </button>
-
-                <!-- Hamburger Drawer Trigger -->
-                <button onclick="toggleMobileMenu()" class="w-10 h-10 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 flex items-center justify-center text-slate-200 hover:text-white transition-all">
-                    <i class="fa-solid fa-bars text-lg"></i>
-                </button>
+    <!-- BRAND NAVBAR -->
+    <header>
+        <a href="#" class="brand">
+            <div class="brand-logo">
+                <i data-lucide="zap"></i>
             </div>
+            FENTØRA<span style="color: var(--accent-light);">.COM</span>
+        </a>
+        <div class="nav-right">
+            <button class="nav-btn" onclick="openCartDrawer()">
+                <i data-lucide="shopping-cart" style="width: 16px; height: 16px;"></i>
+                Cart
+                <span class="cart-btn-badge" id="cart-badge">0</span>
+            </button>
+            <button class="nav-btn" onclick="openNavDrawer()">
+                <i data-lucide="menu" style="width: 18px; height: 18px;"></i>
+            </button>
         </div>
     </header>
 
     <!-- HERO SECTION -->
-    <section class="relative pt-16 pb-12 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-6 animate-pulse">
-                <i class="fa-solid fa-bolt"></i>
-                <span>Instant Delivery • 24/7 Automated Stock Delivery</span>
-            </div>
-            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 max-w-4xl mx-auto leading-tight">
-                High-End <span class="bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 bg-clip-text text-transparent">Fortnite Accounts</span> & Rare Collections
-            </h1>
-            <p class="text-lg text-slate-400 max-w-2xl mx-auto mb-10">
-                The most trusted marketplace for verified random accounts, rare Season 2-3 skins, exclusive collaborations, and instant delivery.
-            </p>
-
-            <!-- Trust Stats Bar -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
-                <div class="glass-panel p-4 rounded-2xl border border-white/5 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 text-xl font-bold">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <div>
-                        <div class="text-xl font-extrabold text-white">0s</div>
-                        <div class="text-xs text-slate-400">Average Delivery</div>
-                    </div>
-                </div>
-                <div class="glass-panel p-4 rounded-2xl border border-white/5 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl font-bold">
-                        <i class="fa-solid fa-shield-check"></i>
-                    </div>
-                    <div>
-                        <div class="text-xl font-extrabold text-white">100%</div>
-                        <div class="text-xs text-slate-400">Secure Checkout</div>
-                    </div>
-                </div>
-                <div class="glass-panel p-4 rounded-2xl border border-white/5 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 text-xl font-bold">
-                        <i class="fa-solid fa-users"></i>
-                    </div>
-                    <div>
-                        <div class="text-xl font-extrabold text-white">45,000+</div>
-                        <div class="text-xs text-slate-400">Satisfied Buyers</div>
-                    </div>
-                </div>
-                <div class="glass-panel p-4 rounded-2xl border border-white/5 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-xl font-bold">
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <div>
-                        <div class="text-xl font-extrabold text-white">4.9/5.0</div>
-                        <div class="text-xs text-slate-400">Trust Rating</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <section class="hero">
+        <h1>Instant Delivery Fortnite Accounts</h1>
+        <p>Verified & Unverified Rare Season 2, 3, Black Knight & Custom Skinned Accounts. Fully automatic 24/7 delivery.</p>
     </section>
 
-    <!-- STORE SECTION -->
-    <main id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
-        <!-- Controls & Filters -->
-        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
-            <!-- Categories -->
-            <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
-                <button onclick="filterCategory('all')" class="cat-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-cyan-500 text-black shadow-lg shadow-cyan-500/25 active">
-                    All Products
-                </button>
-                <button onclick="filterCategory('Random Skinned')" class="cat-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700">
-                    Random Skinned
-                </button>
-                <button onclick="filterCategory('Rare Season 2')" class="cat-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700">
-                    Rare Season 2
-                </button>
-                <button onclick="filterCategory('Rare Season 3')" class="cat-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700">
-                    Rare Season 3
-                </button>
-                <button onclick="filterCategory('Exclusive')" class="cat-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700">
-                    Exclusive
-                </button>
+    <!-- CONTROLS CONTAINER -->
+    <div class="controls-container">
+        <div class="search-box">
+            <i data-lucide="search"></i>
+            <input type="text" id="search-input" placeholder="Search accounts (e.g. Black Knight, Sparkle)..." oninput="filterProducts()">
+        </div>
+        <div class="category-tabs" id="category-tabs">
+            <button class="cat-tab active" onclick="setCategory('all')">All Products</button>
+            <button class="cat-tab" onclick="setCategory('season2')">Season 2 Rare</button>
+            <button class="cat-tab" onclick="setCategory('season3')">Season 3 Rare</button>
+            <button class="cat-tab" onclick="setCategory('skinned')">Random Skinned</button>
+            <button class="cat-tab" onclick="setCategory('exclusive')">Exclusive Skins</button>
+        </div>
+        <label class="toggle-container">
+            <span>In stock only</span>
+            <div class="switch">
+                <input type="checkbox" id="stock-toggle" onchange="filterProducts()">
+                <span class="slider"></span>
             </div>
+        </label>
+    </div>
 
-            <!-- Search & Stock Toggle -->
-            <div class="flex items-center gap-3">
-                <div class="relative flex-grow md:w-64">
-                    <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
-                    <input type="text" id="search-input" oninput="handleSearch()" placeholder="Search accounts..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors">
-                </div>
-                <div class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700">
-                    <span class="text-xs font-medium text-slate-300">In Stock</span>
-                    <input type="checkbox" id="in-stock-toggle" onchange="handleStockToggle()" class="w-4 h-4 accent-cyan-500 cursor-pointer">
-                </div>
+    <!-- MAIN PRODUCT GRID -->
+    <main>
+        <div class="section-header">
+            <div class="section-title">
+                <i data-lucide="package" style="width: 20px; height: 20px; color: var(--accent-light);"></i>
+                Available Accounts
             </div>
         </div>
-
-        <!-- Product Grid -->
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="product-grid" id="product-grid">
             <!-- Dynamically populated via JS -->
         </div>
     </main>
 
-    <!-- REVIEWS & TRUST SECTION -->
-    <section id="reviews" class="py-20 border-t border-white/10 bg-slate-950/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20">Verified Customer Reviews</span>
-                <h2 class="text-3xl font-extrabold text-white mt-4 mb-3">Trusted by 45,000+ Gamers Worldwide</h2>
-                <p class="text-slate-400 text-sm">Read what our real buyers have to say about their instant delivery and account quality.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-1 text-amber-400 mb-4 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-slate-300 text-sm italic mb-6">"Got my Black Knight account literally 2 seconds after payment completed. Logged in right away with no issues. Absolute legend service!"</p>
-                    </div>
-                    <div class="flex items-center justify-between border-t border-white/5 pt-4">
-                        <span class="font-bold text-sm text-white">xSlayer_99</span>
-                        <span class="text-xs text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded">Verified Purchase</span>
-                    </div>
-                </div>
-
-                <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-1 text-amber-400 mb-4 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-slate-300 text-sm italic mb-6">"Bought the 20-50 skinned random account bundle and hit a stacked account with Travis Scott! Unbelievable value for the price."</p>
-                    </div>
-                    <div class="flex items-center justify-between border-t border-white/5 pt-4">
-                        <span class="font-bold text-sm text-white">PixelNinja</span>
-                        <span class="text-xs text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded">Verified Purchase</span>
-                    </div>
-                </div>
-
-                <div class="glass-panel p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-1 text-amber-400 mb-4 text-sm">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-slate-300 text-sm italic mb-6">"Fastest delivery I've ever experienced on a key shop. FENTØRA is definitely my go-to shop now for Fortnite stuff."</p>
-                    </div>
-                    <div class="flex items-center justify-between border-t border-white/5 pt-4">
-                        <span class="font-bold text-sm text-white">Vortex_FPS</span>
-                        <span class="text-xs text-cyan-400 bg-cyan-500/10 px-2 py-1 rounded">Verified Purchase</span>
-                    </div>
-                </div>
-            </div>
+    <!-- TRUST BADGES & REVIEWS -->
+    <section class="features-section">
+        <div class="feature-box">
+            <div class="feature-icon"><i data-lucide="zap"></i></div>
+            <h3>Instant 24/7 Delivery</h3>
+            <p>Credentials and account details are displayed instantly on your screen and sent via email right after payment confirmation.</p>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+            <h3>Secure Transactions</h3>
+            <p>Protected by advanced encryption. Guaranteed valid accounts or immediate store credit replacement.</p>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon"><i data-lucide="headphones"></i></div>
+            <h3>24/7 Live Support</h3>
+            <p>Have issues logging in or need assistance? Our support team is ready to help you anytime.</p>
         </div>
     </section>
 
     <!-- FAQ SECTION -->
-    <section id="faq" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div class="text-center mb-16">
-            <span class="text-cyan-400 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20">Got Questions?</span>
-            <h2 class="text-3xl font-extrabold text-white mt-4 mb-3">Frequently Asked Questions</h2>
-            <p class="text-slate-400 text-sm">Everything you need to know about delivery, accounts, and payments.</p>
+    <section class="faq-section">
+        <h2 class="faq-title">Frequently Asked Questions</h2>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                How do I receive my purchased account?
+                <i data-lucide="chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                Delivery is 100% automated. Immediately after checkout, your account login credentials (Email:Password) will be displayed on screen and stored in your order history.
+            </div>
         </div>
-
-        <div class="space-y-4">
-            <div class="glass-panel rounded-2xl border border-white/5 overflow-hidden transition-all">
-                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-bold text-white hover:text-cyan-400 transition-colors">
-                    <span>How do I receive my account after purchase?</span>
-                    <i class="fa-solid fa-chevron-down text-sm transition-transform duration-200"></i>
-                </button>
-                <div class="px-6 pb-5 text-slate-300 text-sm hidden">
-                    Delivery is 100% instant and automated! Immediately after your payment is successfully processed, the account credentials (Email:Password) will be displayed on your screen and sent to your receipt.
-                </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                What does [VERIFIED/UNVERIFIED] mean?
+                <i data-lucide="chevron-down"></i>
             </div>
-
-            <div class="glass-panel rounded-2xl border border-white/5 overflow-hidden transition-all">
-                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-bold text-white hover:text-cyan-400 transition-colors">
-                    <span>Are these accounts verified or unverified?</span>
-                    <i class="fa-solid fa-chevron-down text-sm transition-transform duration-200"></i>
-                </button>
-                <div class="px-6 pb-5 text-slate-300 text-sm hidden">
-                    Each product title clearly specifies whether the accounts are verified or unverified email access. Read the product description carefully before purchasing.
-                </div>
+            <div class="faq-answer">
+                Verified means the email linked to the Epic Games account can be changed immediately. Unverified accounts require you to verify the email first before changing details.
             </div>
-
-            <div class="glass-panel rounded-2xl border border-white/5 overflow-hidden transition-all">
-                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-bold text-white hover:text-cyan-400 transition-colors">
-                    <span>What payment methods do you accept?</span>
-                    <i class="fa-solid fa-chevron-down text-sm transition-transform duration-200"></i>
-                </button>
-                <div class="px-6 pb-5 text-slate-300 text-sm hidden">
-                    We accept Credit/Debit Cards, Cash App, PayPal, Apple Pay, Google Pay, and major Cryptocurrencies (Bitcoin, Litecoin, USDT) securely via our checkout gateway.
-                </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                Are these accounts safe from pulls?
+                <i data-lucide="chevron-down"></i>
             </div>
-
-            <div class="glass-panel rounded-2xl border border-white/5 overflow-hidden transition-all">
-                <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between font-bold text-white hover:text-cyan-400 transition-colors">
-                    <span>What is your replacement policy?</span>
-                    <i class="fa-solid fa-chevron-down text-sm transition-transform duration-200"></i>
-                </button>
-                <div class="px-6 pb-5 text-slate-300 text-sm hidden">
-                    We provide a valid warranty for dead or incorrect logins reported within 15 minutes of purchase with a video proof recording.
-                </div>
+            <div class="faq-answer">
+                These are non-full access / random stacked accounts sourced securely. We recommend changing passwords and enabling 2FA immediately upon login.
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="border-t border-white/10 bg-[#04060a] py-12 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-blue-600 p-[1px]">
-                    <div class="w-full h-full bg-[#0a0f1d] rounded-lg flex items-center justify-center">
-                        <i class="fa-solid fa-cube text-cyan-400 text-xs"></i>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-row">
+                <a href="#" class="brand">
+                    <div class="brand-logo" style="width: 30px; height: 30px;">
+                        <i data-lucide="zap" style="width: 16px; height: 16px;"></i>
                     </div>
+                    FENTØRA.COM
+                </a>
+                <div class="footer-links">
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Refund Policy</a>
+                    <a href="#" onclick="openNavDrawer(); return false;">Admin Login</a>
                 </div>
-                <span class="text-lg font-bold text-white">FENTØRA.COM</span>
             </div>
-            <p class="text-xs text-slate-500">
-                © <span id="current-year"></span> FENTØRA.COM. All rights reserved. Not affiliated with Epic Games.
-            </p>
-            <div class="flex items-center gap-4 text-sm text-slate-400">
-                <a href="#" onclick="openTrustModal(event)" class="hover:text-cyan-400 transition-colors">Terms of Service</a>
-                <span>•</span>
-                <a href="#" onclick="openTrustModal(event)" class="hover:text-cyan-400 transition-colors">Privacy Policy</a>
-                <span>•</span>
-                <a href="#" onclick="openTrustModal(event)" class="hover:text-cyan-400 transition-colors">Support</a>
+            <div class="footer-copy">
+                &copy; 2025 FENTØRA.COM. All rights reserved. Not affiliated with Epic Games.
             </div>
         </div>
     </footer>
 
-    <!-- CART SIDEBAR DRAWER -->
-    <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none transition-opacity duration-300 opacity-0">
-        <!-- Backdrop -->
-        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm pointer-events-auto" onclick="toggleCart()"></div>
-        <!-- Panel -->
-        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#0a0e17] border-l border-white/10 flex flex-col pointer-events-auto shadow-2xl transition-transform duration-300 translate-x-full" id="cart-panel-content">
-            <div class="p-6 border-b border-white/10 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <i class="fa-solid fa-cart-shopping text-cyan-400"></i>
-                    <h3 class="font-bold text-lg text-white">Your Shopping Cart</h3>
-                </div>
-                <button onclick="toggleCart()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+    <!-- SLIDE-OUT NAVIGATION / ADMIN LOGIN DRAWER -->
+    <div class="overlay" id="nav-overlay" onclick="closeNavDrawer()"></div>
+    <div class="drawer" id="nav-drawer">
+        <div class="drawer-header">
+            <div class="drawer-title">
+                <i data-lucide="menu"></i> Menu & Navigation
             </div>
-
-            <!-- Cart Items List -->
-            <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-4">
-                <!-- Dynamically rendered -->
-            </div>
-
-            <!-- Cart Footer -->
-            <div class="p-6 border-t border-white/10 bg-slate-950">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-sm text-slate-400">Subtotal</span>
-                    <span id="cart-subtotal" class="text-xl font-extrabold text-white">$0.00</span>
-                </div>
-                <button onclick="checkout()" id="checkout-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-lock text-xs"></i>
-                    <span>Secure Checkout</span>
-                </button>
-            </div>
+            <button class="close-btn" onclick="closeNavDrawer()"><i data-lucide="x"></i></button>
         </div>
-    </div>
-
-    <!-- MOBILE MENU / ADMIN LOGIN DRAWER -->
-    <div id="mobile-drawer" class="fixed inset-0 z-50 pointer-events-none transition-opacity duration-300 opacity-0">
-        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm pointer-events-auto" onclick="toggleMobileMenu()"></div>
-        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#0a0e17] border-l border-white/10 flex flex-col pointer-events-auto shadow-2xl transition-transform duration-300 translate-x-full" id="mobile-panel-content">
-            <div class="p-6 border-b border-white/10 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                        <i class="fa-solid fa-bars"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-white">Menu & Navigation</h3>
-                </div>
-                <button onclick="toggleMobileMenu()" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
+        <div class="drawer-body">
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <button class="nav-btn" style="justify-content: flex-start; padding: 1rem;" onclick="closeNavDrawer(); openCartDrawer();">
+                    <i data-lucide="shopping-cart"></i> View Shopping Cart
                 </button>
-            </div>
-
-            <div class="p-6 space-y-6 flex-grow overflow-y-auto">
-                <div class="space-y-2">
-                    <a href="#products" onclick="toggleMobileMenu(); switchView('store');" class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-sm font-semibold text-slate-200 transition-all">
-                        <span>Browse Store</span>
-                        <i class="fa-solid fa-arrow-right text-cyan-400 text-xs"></i>
-                    </a>
-                    <a href="#reviews" onclick="toggleMobileMenu()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-sm font-semibold text-slate-200 transition-all">
-                        <span>Customer Reviews</span>
-                        <i class="fa-solid fa-arrow-right text-cyan-400 text-xs"></i>
-                    </a>
-                    <a href="#faq" onclick="toggleMobileMenu()" class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-sm font-semibold text-slate-200 transition-all">
-                        <span>FAQ & Help</span>
-                        <i class="fa-solid fa-arrow-right text-cyan-400 text-xs"></i>
-                    </a>
-                </div>
-
-                <!-- Admin Access Box -->
-                <div class="p-5 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-cyan-500/20">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                            <i class="fa-solid fa-user-shield"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-white text-sm">Merchant Portal</h4>
-                            <p class="text-xs text-slate-400">Manage stock & earnings</p>
-                        </div>
+                <div style="border-top: 1px solid var(--border-color); margin: 0.5rem 0;"></div>
+                <h4 style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Administration</h4>
+                <div id="admin-login-box">
+                    <div class="form-group">
+                        <label>Admin Username</label>
+                        <input type="text" id="admin-user" class="form-control" placeholder="Username">
                     </div>
-
-                    <div id="admin-login-form" class="space-y-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-400 mb-1">Username</label>
-                            <input type="text" id="admin-user-input" class="w-full bg-black/50 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="Username">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-400 mb-1">Password</label>
-                            <input type="password" id="admin-pass-input" class="w-full bg-black/50 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="••••••••">
-                        </div>
-                        <button onclick="handleAdminLogin()" class="w-full mt-2 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-sm transition-all shadow-lg shadow-cyan-500/20">
-                            Admin Login
-                        </button>
+                    <div class="form-group">
+                        <label>Admin Password</label>
+                        <input type="password" id="admin-pass" class="form-control" placeholder="Password">
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ADMIN DASHBOARD MODAL VIEW -->
-    <div id="admin-dashboard-view" class="fixed inset-0 z-50 bg-[#07090e] flex flex-col hidden overflow-y-auto">
-        <!-- Admin Header -->
-        <header class="border-b border-white/10 glass-panel sticky top-0 z-30">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 p-[1px]">
-                        <div class="w-full h-full bg-[#0a0f1d] rounded-xl flex items-center justify-center">
-                            <i class="fa-solid fa-gauge-high text-cyan-400"></i>
-                        </div>
-                    </div>
-                    <div>
-                        <h2 class="font-extrabold text-white text-lg">FENTØRA Admin Dashboard</h2>
-                        <span class="text-xs text-emerald-400 font-semibold flex items-center gap-1">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Authorized Session Active
-                        </span>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-3">
-                    <button onclick="switchView('store')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold text-white transition-all">
-                        <i class="fa-solid fa-store mr-2"></i> View Store
+                    <button class="btn-buy" style="width: 100%; justify-content: center;" onclick="handleAdminLogin()">
+                        <i data-lucide="lock"></i> Login to Dashboard
                     </button>
-                    <button onclick="handleAdminLogout()" class="px-4 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-sm font-semibold text-rose-400 transition-all">
-                        <i class="fa-solid fa-right-from-bracket mr-2"></i> Logout
+                </div>
+                <div id="admin-logout-box" style="display: none;">
+                    <button class="btn-buy" style="width: 100%; justify-content: center; background: var(--success);" onclick="openAdminDashboard()">
+                        <i data-lucide="shield"></i> Open Admin Dashboard
+                    </button>
+                    <button class="nav-btn" style="width: 100%; justify-content: center; margin-top: 0.75rem; color: var(--danger); border-color: rgba(239, 68, 68, 0.3);" onclick="handleAdminLogout()">
+                        <i data-lucide="log-out"></i> Logout Admin
                     </button>
                 </div>
             </div>
-        </header>
-
-        <!-- Admin Content -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
-            <!-- Tabs -->
-            <div class="flex items-center gap-2 mb-8 border-b border-white/10 pb-4 overflow-x-auto">
-                <button onclick="switchAdminTab('stock')" id="admin-tab-stock" class="admin-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-cyan-500 text-black transition-all">
-                    <i class="fa-solid fa-boxes-stacked mr-2"></i> Stock Manager
-                </button>
-                <button onclick="switchAdminTab('withdraw')" id="admin-tab-withdraw" class="admin-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-900 text-slate-400 hover:text-white transition-all">
-                    <i class="fa-solid fa-wallet mr-2"></i> Withdrawals & Balance
-                </button>
-                <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="admin-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-900 text-slate-400 hover:text-white transition-all">
-                    <i class="fa-solid fa-receipt mr-2"></i> Order Logs
-                </button>
-            </div>
-
-            <!-- Tab 1: Stock Manager -->
-            <div id="admin-pane-stock" class="admin-pane space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <!-- Left: Select Product -->
-                    <div class="glass-panel p-6 rounded-2xl border border-white/5 space-y-4">
-                        <h3 class="font-bold text-white text-base">Select Product</h3>
-                        <p class="text-xs text-slate-400">Choose a product to manage its delivery items stock queue.</p>
-                        <div id="admin-product-select-list" class="space-y-2 max-h-[500px] overflow-y-auto pr-1">
-                            <!-- Populated via JS -->
-                        </div>
-                    </div>
-
-                    <!-- Right: Manage Queue -->
-                    <div class="lg:col-span-2 glass-panel p-6 rounded-2xl border border-white/5 space-y-6">
-                        <div id="admin-stock-editor-empty" class="text-center py-16 text-slate-500">
-                            <i class="fa-solid fa-arrow-left text-3xl mb-3 block"></i>
-                            Please select a product from the left to manage its stock.
-                        </div>
-                        <div id="admin-stock-editor-content" class="space-y-6 hidden">
-                            <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                                <div>
-                                    <h3 id="admin-editing-product-name" class="font-extrabold text-lg text-white">Product Name</h3>
-                                    <span id="admin-editing-product-stock-count" class="text-xs font-bold text-cyan-400">0 in stock</span>
-                                </div>
-                                <button onclick="clearCurrentProductStock()" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 text-xs font-bold transition-all border border-rose-500/20">
-                                    <i class="fa-solid fa-trash mr-1"></i> Clear All Stock
-                                </button>
-                            </div>
-
-                            <!-- Add stock textarea -->
-                            <div class="space-y-2">
-                                <label class="block text-xs font-semibold text-slate-300">Add Stock Items (One account/key per line)</label>
-                                <textarea id="admin-new-stock-textarea" rows="5" class="w-full bg-black/50 border border-slate-700 rounded-xl p-3 text-sm font-mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500" placeholder="email@domain.com:password123&#10;email2@domain.com:password456"></textarea>
-                                <button onclick="handleAddStockItems()" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-sm transition-all shadow-lg shadow-cyan-500/20">
-                                    <i class="fa-solid fa-plus mr-1"></i> Add to Stock Queue
-                                </button>
-                            </div>
-
-                            <!-- Current Queue List -->
-                            <div class="space-y-3">
-                                <h4 class="font-bold text-sm text-slate-300">Current Stock Queue Items</h4>
-                                <div id="admin-current-queue-list" class="space-y-2 max-h-[300px] overflow-y-auto">
-                                    <!-- Populated via JS -->
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tab 2: Withdrawals & Balance -->
-            <div id="admin-pane-withdraw" class="admin-pane space-y-6 hidden">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="glass-panel p-6 rounded-2xl border border-white/5 space-y-2">
-                        <span class="text-xs font-semibold text-slate-400">Total Revenue Balance</span>
-                        <div id="admin-balance-display" class="text-3xl font-extrabold text-white">$0.00</div>
-                        <p class="text-xs text-emerald-400 font-medium">Available for instant withdrawal</p>
-                    </div>
-                    <div class="glass-panel p-6 rounded-2xl border border-white/5 space-y-2">
-                        <span class="text-xs font-semibold text-slate-400">Total Orders Processed</span>
-                        <div id="admin-total-orders-count" class="text-3xl font-extrabold text-white">0</div>
-                        <p class="text-xs text-cyan-400 font-medium">Automated deliveries</p>
-                    </div>
-                    <div class="glass-panel p-6 rounded-2xl border border-white/5 space-y-2">
-                        <span class="text-xs font-semibold text-slate-400">Active Stock Queue Items</span>
-                        <div id="admin-total-stock-count" class="text-3xl font-extrabold text-white">0</div>
-                        <p class="text-xs text-blue-400 font-medium">Across all products</p>
-                    </div>
-                </div>
-
-                <!-- Payout Form -->
-                <div class="glass-panel p-6 rounded-2xl border border-white/5 max-w-xl space-y-4">
-                    <h3 class="font-bold text-white text-base">Request Withdrawal / Payout</h3>
-                    <p class="text-xs text-slate-400">Instantly payout your earnings to Cash App, PayPal, Crypto, or Bank.</p>
-                    
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Payout Method</label>
-                            <select id="payout-method" class="w-full bg-black/50 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500">
-                                <option value="cashapp">Cash App ($Cashtag)</option>
-                                <option value="paypal">PayPal Email</option>
-                                <option value="crypto">Crypto Wallet (BTC / USDT / LTC)</option>
-                                <option value="bank">Bank Transfer (ACH / Wire)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Destination Account / Address</label>
-                            <input type="text" id="payout-destination" class="w-full bg-black/50 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="$Cashtag, email, or wallet address">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Withdrawal Amount ($)</label>
-                            <input type="number" id="payout-amount" class="w-full bg-black/50 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-500" placeholder="0.00">
-                        </div>
-                        <button onclick="handleWithdraw()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-black font-extrabold text-sm transition-all shadow-lg shadow-emerald-500/25">
-                            Withdraw Funds Now
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tab 3: Order Logs -->
-            <div id="admin-pane-orders" class="admin-pane space-y-6 hidden">
-                <div class="glass-panel rounded-2xl border border-white/5 overflow-hidden">
-                    <div class="p-6 border-b border-white/10">
-                        <h3 class="font-bold text-white text-base">Completed Order Logs</h3>
-                        <p class="text-xs text-slate-400">Live transaction records of all automated customer deliveries.</p>
-                    </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm">
-                            <thead class="bg-slate-900/80 text-slate-400 text-xs uppercase border-b border-white/5">
-                                <tr>
-                                    <th class="px-6 py-4">Order ID</th>
-                                    <th class="px-6 py-4">Product</th>
-                                    <th class="px-6 py-4">Price</th>
-                                    <th class="px-6 py-4">Delivered Item</th>
-                                    <th class="px-6 py-4">Time</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-orders-table-body" class="divide-y divide-white/5">
-                                <!-- Populated via JS -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 
-    <!-- MODAL: TRUST / INFO -->
-    <div id="trust-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-        <div class="glass-panel max-w-lg w-full p-6 rounded-2xl border border-white/10 space-y-4 shadow-2xl relative">
-            <button onclick="closeTrustModal()" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <div>
-                    <h3 class="font-extrabold text-white text-lg">FENTØRA Verified Protection</h3>
-                    <p class="text-xs text-slate-400">Official Shop Guarantee & Secure Gateway</p>
-                </div>
+    <!-- CART DRAWER -->
+    <div class="overlay" id="cart-overlay" onclick="closeCartDrawer()"></div>
+    <div class="drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <div class="drawer-title">
+                <i data-lucide="shopping-cart"></i> Your Shopping Cart
             </div>
-            <p class="text-slate-300 text-sm leading-relaxed">
-                Every purchase made on FENTØRA.COM is protected by our automated delivery guarantee. In the rare event of an invalid login reported within 15 minutes, our automated support system instantly resolves or replaces the item.
-            </p>
-            <button onclick="closeTrustModal()" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-bold text-sm transition-all">
-                Understood
+            <button class="close-btn" onclick="closeCartDrawer()"><i data-lucide="x"></i></button>
+        </div>
+        <div class="drawer-body" id="cart-items-container">
+            <!-- Dynamically populated -->
+        </div>
+        <div class="drawer-footer" id="cart-footer">
+            <div class="checkout-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn-buy" style="width: 100%; justify-content: center; padding: 0.875rem;" onclick="openCheckoutModal()">
+                <i data-lucide="credit-card"></i> Proceed to Checkout
             </button>
         </div>
     </div>
 
-    <!-- MODAL: CHECKOUT SUCCESS / DELIVERY -->
-    <div id="success-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 hidden">
-        <div class="glass-panel max-w-xl w-full p-8 rounded-3xl border border-cyan-500/30 space-y-6 shadow-2xl relative glow-cyan">
-            <div class="text-center space-y-2">
-                <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl mx-auto mb-4 animate-bounce">
-                    <i class="fa-solid fa-circle-check"></i>
+    <!-- CHECKOUT MODAL -->
+    <div class="overlay" id="checkout-modal" onclick="if(event.target === this) closeCheckoutModal()">
+        <div class="modal-content" style="max-width: 480px; height: auto;">
+            <div class="drawer-header">
+                <div class="drawer-title">Secure Checkout</div>
+                <button class="close-btn" onclick="closeCheckoutModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="drawer-body">
+                <div class="form-group">
+                    <label>Email Address (For instant delivery)</label>
+                    <input type="email" id="checkout-email" class="form-control" placeholder="your@email.com">
                 </div>
-                <h3 class="font-extrabold text-2xl text-white">Payment Successful!</h3>
-                <p class="text-sm text-cyan-400 font-semibold">Your items have been instantly delivered below.</p>
-            </div>
-
-            <div id="delivery-credentials-container" class="space-y-4 max-h-[300px] overflow-y-auto pr-1">
-                <!-- Dynamically populated delivered items -->
-            </div>
-
-            <div class="flex gap-3 pt-2">
-                <button onclick="copyDeliveryItems()" class="flex-1 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition-all border border-slate-700 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-copy"></i>
-                    <span>Copy All Credentials</span>
+                <div class="form-group">
+                    <label>Select Payment Method</label>
+                    <div class="payment-methods">
+                        <div class="pay-method-card selected" onclick="selectPaymentMethod('Crypto', this)">Crypto</div>
+                        <div class="pay-method-card" onclick="selectPaymentMethod('CashApp', this)">Cash App</div>
+                        <div class="pay-method-card" onclick="selectPaymentMethod('Card', this)">Credit Card</div>
+                    </div>
+                </div>
+                <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                        <span style="color: var(--text-muted);">Subtotal</span>
+                        <span id="chk-subtotal">$0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.05rem;">
+                        <span>Total Due</span>
+                        <span id="chk-total" style="color: var(--accent-light)">$0.00</span>
+                    </div>
+                </div>
+                <button class="btn-buy" style="width: 100%; justify-content: center; padding: 0.875rem;" onclick="processCheckout()">
+                    <i data-lucide="check-circle"></i> Pay & Get Instant Delivery
                 </button>
-                <button onclick="closeSuccessModal()" class="flex-1 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-black font-extrabold text-sm transition-all shadow-lg shadow-cyan-500/25">
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS DELIVERY MODAL -->
+    <div class="overlay" id="success-modal">
+        <div class="modal-content" style="max-width: 520px; height: auto;">
+            <div class="drawer-header">
+                <div class="drawer-title" style="color: var(--success);"><i data-lucide="check-circle"></i> Order Successful!</div>
+                <button class="close-btn" onclick="closeSuccessModal()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="drawer-body">
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1rem;">Payment confirmed! Here are your purchased items. Save these credentials immediately:</p>
+                <div class="delivery-box" id="delivery-content-box">
+                    <!-- Populated dynamically -->
+                </div>
+                <button class="btn-buy" style="width: 100%; justify-content: center; margin-top: 1.5rem;" onclick="closeSuccessModal()">
                     Done
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- MAIN JAVASCRIPT -->
+    <!-- ADMIN DASHBOARD MODAL -->
+    <div class="overlay" id="admin-dashboard-modal" onclick="if(event.target === this) closeAdminDashboard()">
+        <div class="modal-content">
+            <div class="drawer-header">
+                <div class="drawer-title"><i data-lucide="shield"></i> FENTØRA.COM Admin Dashboard</div>
+                <button class="close-btn" onclick="closeAdminDashboard()"><i data-lucide="x"></i></button>
+            </div>
+            <div class="admin-layout">
+                <div class="admin-sidebar">
+                    <button class="admin-tab active" onclick="switchAdminTab('stock')"><i data-lucide="database"></i> Stock Manager</button>
+                    <button class="admin-tab" onclick="switchAdminTab('balance')"><i data-lucide="dollar-sign"></i> Withdrawals & Balance</button>
+                    <button class="admin-tab" onclick="switchAdminTab('orders')"><i data-lucide="list"></i> Order Logs</button>
+                </div>
+                <div class="admin-content">
+                    <!-- Stock Manager Pane -->
+                    <div class="admin-pane active" id="pane-stock">
+                        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Stock & Inventory Management</h3>
+                        <div class="form-group">
+                            <label>Select Product</label>
+                            <select id="admin-product-select" class="form-control" onchange="updateAdminStockView()">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Add Delivery Items (One item/account per line in format: <code style="color: var(--accent-light);">email:password</code>)</label>
+                            <textarea id="admin-stock-input" class="form-control" rows="5" placeholder="account1@gmail.com:pass123&#10;account2@gmail.com:pass456"></textarea>
+                        </div>
+                        <button class="btn-buy" onclick="addStockToProduct()">
+                            <i data-lucide="plus-circle"></i> Add Stock to Queue
+                        </button>
+                        
+                        <div style="margin-top: 2rem;">
+                            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.5rem;">Current Stocked Queue (<span id="admin-queue-count">0</span> items)</h4>
+                            <div style="max-height: 200px; overflow-y: auto; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.5rem;" id="admin-queue-list">
+                                <!-- List of items -->
+                            </div>
+                            <button class="nav-btn" style="margin-top: 0.75rem; color: var(--danger); border-color: rgba(239, 68, 68, 0.3);" onclick="clearProductStock()">
+                                <i data-lucide="trash-2"></i> Clear Entire Stock for Product
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Balance & Withdrawals Pane -->
+                    <div class="admin-pane" id="pane-balance">
+                        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Balance & Payouts</h3>
+                        <div class="stat-grid">
+                            <div class="stat-card">
+                                <span>Total Revenue</span>
+                                <h3 id="admin-total-revenue">$0.00</h3>
+                            </div>
+                            <div class="stat-card">
+                                <span>Available Balance</span>
+                                <h3 id="admin-available-balance" style="color: var(--success);">$0.00</h3>
+                            </div>
+                        </div>
+                        
+                        <div style="background: var(--bg-primary); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: var(--radius-sm);">
+                            <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 1rem;">Request Withdrawal</h4>
+                            <div class="form-group">
+                                <label>Payout Method</label>
+                                <select id="payout-method" class="form-control" onchange="updatePayoutFields()">
+                                    <option value="CashApp">Cash App ($Cashtag)</option>
+                                    <option value="PayPal">PayPal Email</option>
+                                    <option value="Crypto">Crypto (BTC / LTC / USDT)</option>
+                                    <option value="Bank">Bank Wire / ACH</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="payout-destination-group">
+                                <label>Cash App Cashtag</label>
+                                <input type="text" id="payout-destination" class="form-control" placeholder="$YourCashtag">
+                            </div>
+                            <div class="form-group">
+                                <label>Amount to Withdraw ($)</label>
+                                <input type="number" id="payout-amount" class="form-control" placeholder="0.00" min="1">
+                            </div>
+                            <button class="btn-buy" onclick="requestPayout()">
+                                <i data-lucide="send"></i> Request Payout
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Order Logs Pane -->
+                    <div class="admin-pane" id="pane-orders">
+                        <h3 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem;">Order Logs</h3>
+                        <div style="overflow-x: auto;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Date</th>
+                                        <th>Customer Email</th>
+                                        <th>Product</th>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-orders-table">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container"></div>
+
     <script>
-        // --- DATA STORE ---
-        // STRICT 0 INITIAL STOCK: Every product MUST start with stockQueue: []
-        const PRODUCTS = [
+        // --- STRICT 0 INITIAL STOCK DATABASE ---
+        let products = [
             {
                 id: 'p1',
-                name: 'Sparkle Specialist Random Account [VERIFIED/UNVERIFIED]',
-                category: 'Rare Season 2',
-                price: 6.48,
-                oldPrice: 4.97,
-                badge: 'Sparkle Specialist',
-                imageBg: 'from-blue-600/30 to-indigo-900/30',
-                stockQueue: []
+                category: 'season2',
+                title: 'Sparkle Specialist Random Account [VERIFIED/UNVERIFIED]',
+                price: 4.97,
+                oldPrice: 6.48,
+                image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=400&auto=format&fit=crop',
+                badge: 'Rare Season 2',
+                stockQueue: [] // STRICT 0 INITIAL STOCK
             },
             {
                 id: 'p2',
-                name: 'Black Knight Random Account [VERIFIED/UNVERIFIED]',
-                category: 'Rare Season 2',
+                category: 'season2',
+                title: 'Black Knight Random Account [VERIFIED/UNVERIFIED]',
                 price: 9.98,
                 oldPrice: 9.98,
+                image: 'https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=400&auto=format&fit=crop',
                 badge: 'Black Knight',
-                imageBg: 'from-blue-900/40 to-slate-900/60',
                 stockQueue: []
             },
             {
                 id: 'p3',
-                name: 'Blue Squire Random Account [VERIFIED/UNVERIFIED]',
-                category: 'Rare Season 2',
+                category: 'season2',
+                title: 'Blue Squire Random Account [VERIFIED/UNVERIFIED]',
                 price: 0.88,
                 oldPrice: 1.18,
+                image: 'https://images.unsplash.com/photo-1612287233202-b51b36671dfc?q=80&w=400&auto=format&fit=crop',
                 badge: 'Blue Squire',
-                imageBg: 'from-blue-700/30 to-cyan-900/30',
                 stockQueue: []
             },
             {
                 id: 'p4',
-                name: 'Mako Glider Random Account [VERIFIED/UNVERIFIED]',
-                category: 'Rare Season 2',
+                category: 'season2',
+                title: 'Mako Glider Random Account [VERIFIED/UNVERIFIED]',
                 price: 0.88,
                 oldPrice: 0.98,
+                image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=400&auto=format&fit=crop',
                 badge: 'Mako Glider',
-                imageBg: 'from-cyan-600/30 to-blue-900/30',
                 stockQueue: []
             },
             {
                 id: 'p5',
-                name: '1-20 Skinned Random Account [VERIFIED/UNVERIFIED]',
-                category: 'Random Skinned',
+                category: 'skinned',
+                title: '1-20 Skinned Random Account [VERIFIED/UNVERIFIED]',
                 price: 0.04,
                 oldPrice: 0.14,
+                image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=400&auto=format&fit=crop',
                 badge: '1-20 Skins',
-                imageBg: 'from-blue-500/20 to-indigo-900/30',
                 stockQueue: []
             },
             {
                 id: 'p6',
-                name: '6-20 Skinned Random Account [VERIFIED/UNVERIFIED]',
-                category: 'Random Skinned',
+                category: 'skinned',
+                title: '6-20 Skinned Random Account [VERIFIED/UNVERIFIED]',
                 price: 0.09,
-                oldPrice: 0.09,
-                badge: 'Box Item',
-                imageBg: 'from-cyan-500/20 to-blue-900/30',
+                oldPrice: null,
+                image: 'https://images.unsplash.com/photo-1563089145-599997674d42?q=80&w=400&auto=format&fit=crop',
+                badge: 'Box Skinned',
                 stockQueue: []
             },
             {
                 id: 'p7',
-                name: '20-50 Skinned Random Account [VERIFIED/UNVERIFIED]',
-                category: 'Random Skinned',
+                category: 'skinned',
+                title: '20-50 Skinned Random Account [VERIFIED/UNVERIFIED]',
                 price: 0.14,
                 oldPrice: 0.34,
+                image: 'https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?q=80&w=400&auto=format&fit=crop',
                 badge: '20-50 Skins',
-                imageBg: 'from-blue-600/30 to-cyan-900/30',
                 stockQueue: []
             },
             {
                 id: 'p8',
-                name: 'Rare Season 3 John Wick Random Account [VERIFIED/UNVERIFIED]',
-                category: 'Rare Season 3',
+                category: 'season3',
+                title: 'Rare Season 3 Random Account [VERIFIED/UNVERIFIED]',
                 price: 0.29,
                 oldPrice: 0.88,
+                image: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=400&auto=format&fit=crop',
                 badge: 'Rare Season 3',
-                imageBg: 'from-indigo-600/30 to-slate-900/40',
                 stockQueue: []
             },
             {
                 id: 'p9',
-                name: 'Travis Scott Exclusive Skin Random Account [VERIFIED/UNVERIFIED]',
-                category: 'Exclusive',
+                category: 'exclusive',
+                title: 'Travis Scott / Exclusive Skin Account [VERIFIED/UNVERIFIED]',
                 price: 0.14,
                 oldPrice: 0.49,
-                badge: 'Exclusive Skin',
-                imageBg: 'from-blue-500/30 to-teal-900/30',
+                image: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=400&auto=format&fit=crop',
+                badge: 'Exclusive',
                 stockQueue: []
             }
         ];
 
         let cart = [];
-        let currentFilter = 'all';
-        let searchQuery = '';
-        let inStockOnlyFilter = false;
-        let adminLoggedIn = false;
-        let selectedAdminProductId = null;
-        let ordersLog = [];
+        let orders = [];
         let totalRevenue = 0.00;
+        let availableBalance = 0.00;
+        let currentCategory = 'all';
+        let isAdminLoggedIn = false;
+        let selectedPayment = 'Crypto';
 
-        // --- INIT ---
-        document.getElementById('current-year').textContent = new Date().getFullYear();
-        renderProducts();
-        updateCartUI();
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+            populateAdminProductSelect();
+        });
 
-        // --- STORE RENDER ---
+        // --- RENDER PRODUCTS ---
         function renderProducts() {
             const grid = document.getElementById('product-grid');
+            const searchVal = document.getElementById('search-input').value.toLowerCase();
+            const inStockOnly = document.getElementById('stock-toggle').checked;
+
             grid.innerHTML = '';
 
-            const filtered = PRODUCTS.filter(p => {
-                const matchesCat = currentFilter === 'all' || p.category === currentFilter;
-                const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase());
-                const matchesStock = !inStockOnlyFilter || p.stockQueue.length > 0;
+            const filtered = products.filter(p => {
+                const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchesSearch = p.title.toLowerCase().includes(searchVal);
+                const matchesStock = !inStockOnly || p.stockQueue.length > 0;
                 return matchesCat && matchesSearch && matchesStock;
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full py-20 text-center text-slate-500 glass-panel rounded-2xl border border-white/5">
-                        <i class="fa-solid fa-box-open text-4xl mb-3 block text-slate-600"></i>
-                        <p class="font-bold text-base text-slate-400">No products found</p>
-                        <p class="text-xs text-slate-500 mt-1">Try adjusting your filters or search query.</p>
-                    </div>
-                `;
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-muted); font-weight: 600;">No products found matching your filters.</div>`;
                 return;
             }
 
@@ -800,492 +1521,439 @@
                 const isOutOfStock = stockCount === 0;
 
                 const card = document.createElement('div');
-                card.className = `glass-panel product-card rounded-2xl border border-white/10 p-5 flex flex-col justify-between relative overflow-hidden`;
+                card.className = 'product-card';
                 card.innerHTML = `
-                    <!-- Top Badge & Image Banner -->
-                    <div class="w-full h-40 rounded-xl bg-gradient-to-tr ${p.imageBg} border border-white/10 relative flex items-center justify-center mb-4 overflow-hidden group">
-                        <div class="absolute inset-0 bg-blue-500/5 group-hover:bg-blue-500/10 transition-colors"></div>
-                        <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10 text-[11px] font-bold text-cyan-400">
-                            ${p.badge}
+                    <div class="card-banner">
+                        <img src="${p.image}" alt="${p.title}">
+                        <div class="card-banner-overlay"></div>
+                        <div class="card-badge-top">${p.badge}</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-pricing">
+                            <span class="card-price">$${p.price.toFixed(2)}</span>
+                            ${p.oldPrice ? `<span class="card-old-price">$${p.oldPrice.toFixed(2)}</span>` : ''}
                         </div>
-                        <div class="text-center z-10">
-                            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl mx-auto mb-2 shadow-lg">
-                                <i class="fa-solid fa-cube"></i>
-                            </div>
-                            <span class="text-xs font-bold text-slate-300">FENTØRA DIGITAL</span>
+                        <div class="card-stock ${isOutOfStock ? 'stock-out' : 'stock-in'}">
+                            ${stockCount} In Stock
+                        </div>
+                        <div class="card-title">${p.title}</div>
+                        <div class="card-actions">
+                            <button class="btn-buy" ${isOutOfStock ? 'disabled' : ''} onclick="buyNow('${p.id}')">
+                                <i data-lucide="zap" style="width: 14px; height: 14px;"></i> Buy
+                            </button>
+                            <button class="btn-cart-icon" ${isOutOfStock ? 'disabled' : ''} onclick="addToCart('${p.id}')">
+                                <i data-lucide="shopping-cart" style="width: 16px; height: 16px;"></i>
+                            </button>
                         </div>
                     </div>
-
-                    <!-- Details -->
-                    <div class="space-y-2 mb-6 flex-grow">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-baseline gap-2">
-                                <span class="text-xl font-extrabold text-white">$${p.price.toFixed(2)}</span>
-                                <span class="text-xs text-slate-500 line-through">$${p.oldPrice.toFixed(2)}</span>
-                            </div>
-                            <span class="text-xs font-bold px-2 py-0.5 rounded-full ${isOutOfStock ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'}">
-                                ${stockCount} In Stock
-                            </span>
-                        </div>
-                        <h3 class="font-bold text-sm text-slate-200 line-clamp-2 leading-snug">${p.name}</h3>
-                    </div>
-
-                    <!-- Action Button -->
-                    <button onclick="addToCart('${p.id}')" ${isOutOfStock ? 'disabled' : ''} class="w-full py-3 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 ${isOutOfStock ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700' : 'bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black shadow-lg shadow-cyan-500/20'}">
-                        <i class="fa-solid fa-bolt text-xs"></i>
-                        <span>${isOutOfStock ? 'Out of Stock' : 'Instant Delivery'}</span>
-                    </button>
                 `;
                 grid.appendChild(card);
             });
+            lucide.createIcons();
         }
 
-        function filterCategory(cat) {
-            currentFilter = cat;
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                if (btn.textContent.trim().toLowerCase() === cat.toLowerCase() || (cat === 'all' && btn.textContent.trim() === 'All Products')) {
-                    btn.className = 'cat-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-cyan-500 text-black shadow-lg shadow-cyan-500/25 active';
-                } else {
-                    btn.className = 'cat-btn px-5 py-2.5 rounded-xl font-semibold text-sm transition-all bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 border border-slate-700';
-                }
-            });
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
             renderProducts();
         }
 
-        function handleSearch() {
-            searchQuery = document.getElementById('search-input').value;
+        function filterProducts() {
             renderProducts();
         }
 
-        function handleStockToggle() {
-            inStockOnlyFilter = document.getElementById('in-stock-toggle').checked;
-            renderProducts();
-        }
-
-        // --- CART LOGIC ---
-        function toggleCart() {
-            const drawer = document.getElementById('cart-drawer');
-            const panel = document.getElementById('cart-panel-content');
-            if (drawer.classList.contains('pointer-events-none')) {
-                drawer.classList.remove('pointer-events-none', 'opacity-0');
-                drawer.classList.add('opacity-100');
-                panel.classList.remove('translate-x-full');
-            } else {
-                drawer.classList.remove('opacity-100');
-                drawer.classList.add('opacity-0', 'pointer-events-none');
-                panel.classList.add('translate-x-full');
-            }
-        }
-
+        // --- CART & CHECKOUT LOGIC ---
         function addToCart(productId) {
-            const product = PRODUCTS.find(p => p.id === productId);
-            if (!product || product.stockQueue.length === 0) return;
-
-            const existing = cart.find(item => item.id === productId);
-            if (existing) {
-                if (existing.qty < product.stockQueue.length) {
-                    existing.qty++;
-                }
-            } else {
-                cart.push({ id: productId, qty: 1 });
-            }
-            updateCartUI();
-            toggleCart();
-        }
-
-        function updateCartUI() {
-            const container = document.getElementById('cart-items-container');
-            const badge = document.getElementById('cart-badge');
-            const subtotalEl = document.getElementById('cart-subtotal');
-            const checkoutBtn = document.getElementById('checkout-btn');
-
-            let totalCount = 0;
-            let subtotal = 0;
-
-            cart.forEach(item => {
-                totalCount += item.qty;
-            });
-            badge.textContent = totalCount;
-
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-20 text-slate-500">
-                        <i class="fa-solid fa-cart-shopping text-3xl mb-3 block text-slate-600"></i>
-                        <p class="font-semibold text-sm text-slate-400">Your cart is empty</p>
-                    </div>
-                `;
-                subtotalEl.textContent = '$0.00';
-                checkoutBtn.disabled = true;
-                checkoutBtn.className = 'w-full py-3.5 rounded-xl bg-slate-800 text-slate-500 font-extrabold cursor-not-allowed border border-slate-700 flex items-center justify-center gap-2';
+            const product = products.find(p => p.id === productId);
+            if (!product || product.stockQueue.length === 0) {
+                showToast('Product is out of stock!', 'error');
                 return;
             }
 
-            container.innerHTML = '';
-            checkoutBtn.disabled = false;
-            checkoutBtn.className = 'w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-black font-extrabold transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2';
-
-            cart.forEach(item => {
-                const product = PRODUCTS.find(p => p.id === item.id);
-                if (!product) return;
-                const itemTotal = product.price * item.qty;
-                subtotal += itemTotal;
-
-                const div = document.createElement('div');
-                div.className = 'glass-panel p-4 rounded-xl border border-white/5 flex items-center justify-between gap-3';
-                div.innerHTML = `
-                    <div class="flex-grow">
-                        <h4 class="font-bold text-xs text-white line-clamp-1">${product.name}</h4>
-                        <div class="text-xs text-cyan-400 font-bold mt-1">$${product.price.toFixed(2)} × ${item.qty}</div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="changeCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-plus"></i></button>
-                        <button onclick="changeCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center text-xs"><i class="fa-solid fa-minus"></i></button>
-                        <button onclick="removeFromCart('${item.id}')" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 flex items-center justify-center text-xs"><i class="fa-solid fa-trash"></i></button>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
-
-            subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
-        }
-
-        function changeCartQty(productId, delta) {
-            const item = cart.find(i => i.id === productId);
-            const product = PRODUCTS.find(p => p.id === productId);
-            if (!item || !product) return;
-
-            item.qty += delta;
-            if (item.qty <= 0) {
-                removeFromCart(productId);
-            } else if (item.qty > product.stockQueue.length) {
-                item.qty = product.stockQueue.length;
+            const existing = cart.find(item => item.product.id === productId);
+            if (existing) {
+                if (existing.qty < product.stockQueue.length) {
+                    existing.qty++;
+                } else {
+                    showToast('Cannot add more than available stock.', 'error');
+                    return;
+                }
+            } else {
+                cart.push({ product, qty: 1 });
             }
             updateCartUI();
+            showToast(`Added ${product.title} to cart`, 'success');
         }
 
-        function removeFromCart(productId) {
-            cart = cart.filter(i => i.id !== productId);
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+            
+            const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div style="text-align: center; padding: 3rem; color: var(--text-muted); font-size: 0.9rem;">Your cart is empty.</div>`;
+                totalEl.textContent = '$0.00';
+                return;
+            }
+
+            let html = '';
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                subtotal += item.product.price * item.qty;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h4>${item.product.title}</h4>
+                            <span>$${item.product.price.toFixed(2)} each</span>
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="adjustQty(${index}, -1)">-</button>
+                                <span class="qty-val">${item.qty}</span>
+                                <button class="qty-btn" onclick="adjustQty(${index}, 1)">+</button>
+                            </div>
+                            <button class="close-btn" onclick="removeFromCart(${index})"><i data-lucide="trash-2" style="width: 14px; height: 14px; color: var(--danger);"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+            totalEl.textContent = `$${subtotal.toFixed(2)}`;
+            lucide.createIcons();
+        }
+
+        function adjustQty(index, delta) {
+            const item = cart[index];
+            const newQty = item.qty + delta;
+            if (newQty <= 0) {
+                removeFromCart(index);
+            } else if (newQty <= item.product.stockQueue.length) {
+                item.qty = newQty;
+                updateCartUI();
+            } else {
+                showToast('Exceeds available stock quantity.', 'error');
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
             updateCartUI();
         }
 
-        // --- CHECKOUT & DELIVERY SYSTEM ---
-        let lastDeliveredItems = [];
+        function openCartDrawer() {
+            document.getElementById('cart-drawer').classList.add('open');
+            document.getElementById('cart-overlay').classList.add('open');
+        }
 
-        function checkout() {
-            if (cart.length === 0) return;
+        function closeCartDrawer() {
+            document.getElementById('cart-drawer').classList.remove('open');
+            document.getElementById('cart-overlay').classList.remove('open');
+        }
 
-            let deliveredResults = [];
-            let checkoutCost = 0;
+        function buyNow(productId) {
+            cart = [];
+            addToCart(productId);
+            closeCartDrawer();
+            openCheckoutModal();
+        }
 
-            // Process checkout: pop exact next items from stockQueue
-            cart.forEach(cartItem => {
-                const product = PRODUCTS.find(p => p.id === cartItem.id);
-                if (!product) return;
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('Your cart is empty!', 'error');
+                return;
+            }
+            closeCartDrawer();
+            const subtotal = cart.reduce((sum, i) => sum + i.product.price * i.qty, 0);
+            document.getElementById('chk-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('chk-total').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('checkout-modal').classList.add('open');
+        }
 
-                for (let i = 0; i < cartItem.qty; i++) {
-                    if (product.stockQueue.length > 0) {
-                        const deliveredKey = product.stockQueue.shift(); // POP EXACT NEXT ITEM
-                        deliveredResults.push({
-                            productName: product.name,
-                            credential: deliveredKey
-                        });
-                        checkoutCost += product.price;
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.remove('open');
+        }
 
-                        // Log order
-                        ordersLog.unshift({
-                            id: 'ORD-' + Math.floor(100000 + Math.random() * 900000),
-                            productName: product.name,
-                            price: product.price,
-                            credential: deliveredKey,
-                            time: new Date().toLocaleTimeString() + ' ' + new Date().toLocaleDateString()
-                        });
+        function selectPaymentMethod(method, el) {
+            selectedPayment = method;
+            document.querySelectorAll('.pay-method-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        function processCheckout() {
+            const email = document.getElementById('checkout-email').value;
+            if (!email || !email.includes('@')) {
+                showToast('Please enter a valid email address.', 'error');
+                return;
+            }
+
+            let deliveryItems = [];
+            let totalAmount = 0;
+
+            // Fulfill items from stockQueue (Pop exact next item)
+            for (let item of cart) {
+                for (let i = 0; i < item.qty; i++) {
+                    if (item.product.stockQueue.length > 0) {
+                        const deliveredCredential = item.product.stockQueue.shift(); // POP
+                        deliveryItems.push(`${item.product.title}: ${deliveredCredential}`);
                     }
                 }
+                totalAmount += item.product.price * item.qty;
+            }
+
+            // Update financial metrics
+            totalRevenue += totalAmount;
+            availableBalance += totalAmount;
+
+            // Log order
+            const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+            orders.unshift({
+                id: orderId,
+                date: new Date().toLocaleTimeString() + ' ' + new Date().toLocaleDateString(),
+                email: email,
+                product: cart.map(c => `${c.qty}x ${c.product.title}`).join(', '),
+                amount: totalAmount,
+                method: selectedPayment
             });
 
-            totalRevenue += checkoutCost;
+            closeCheckoutModal();
             cart = [];
             updateCartUI();
-            toggleCart();
-
-            lastDeliveredItems = deliveredResults;
-            showSuccessModal(deliveredResults);
             renderProducts();
-            if (adminLoggedIn) {
-                renderAdminDashboard();
-            }
-        }
 
-        function showSuccessModal(results) {
-            const container = document.getElementById('delivery-credentials-container');
-            container.innerHTML = '';
-
-            results.forEach((res, idx) => {
-                const div = document.createElement('div');
-                div.className = 'glass-panel p-4 rounded-xl border border-cyan-500/20 bg-black/40 space-y-1';
-                div.innerHTML = `
-                    <div class="text-xs font-bold text-cyan-400">Item #${idx + 1}: ${res.productName}</div>
-                    <div class="p-3 rounded-lg bg-black/80 font-mono text-xs text-white select-all border border-white/10 flex items-center justify-between">
-                        <span>${res.credential}</span>
-                        <button onclick="navigator.clipboard.writeText('${res.credential}'); alert('Copied item credential!');" class="text-cyan-400 hover:text-cyan-300 ml-2"><i class="fa-solid fa-copy"></i></button>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
-
-            document.getElementById('success-modal').classList.remove('hidden');
+            // Show success delivery modal
+            const box = document.getElementById('delivery-content-box');
+            box.innerHTML = deliveryItems.join('<br><br>');
+            document.getElementById('success-modal').classList.add('open');
+            showToast('Order completed successfully!', 'success');
         }
 
         function closeSuccessModal() {
-            document.getElementById('success-modal').classList.add('hidden');
+            document.getElementById('success-modal').classList.remove('open');
         }
 
-        function copyDeliveryItems() {
-            const text = lastDeliveredItems.map(i => `${i.productName} -> ${i.credential}`).join('\n');
-            navigator.clipboard.writeText(text);
-            alert('All delivery credentials copied to clipboard!');
+        // --- ADMIN LOGIN & DASHBOARD LOGIC ---
+        function openNavDrawer() {
+            document.getElementById('nav-drawer').classList.add('open');
+            document.getElementById('nav-overlay').classList.add('open');
         }
 
-        // --- MOBILE MENU / ADMIN DRAWER ---
-        function toggleMobileMenu() {
-            const drawer = document.getElementById('mobile-drawer');
-            const panel = document.getElementById('mobile-panel-content');
-            if (drawer.classList.contains('pointer-events-none')) {
-                drawer.classList.remove('pointer-events-none', 'opacity-0');
-                drawer.classList.add('opacity-100');
-                panel.classList.remove('translate-x-full');
-            } else {
-                drawer.classList.remove('opacity-100');
-                drawer.classList.add('opacity-0', 'pointer-events-none');
-                panel.classList.add('translate-x-full');
-            }
+        function closeNavDrawer() {
+            document.getElementById('nav-drawer').classList.remove('open');
+            document.getElementById('nav-overlay').classList.remove('open');
         }
 
-        // --- ADMIN LOGIN & DASHBOARD ---
         function handleAdminLogin() {
-            const user = document.getElementById('admin-user-input').value.trim();
-            const pass = document.getElementById('admin-pass-input').value.trim();
+            const u = document.getElementById('admin-user').value;
+            const p = document.getElementById('admin-pass').value;
 
-            if (user === 'FENTØRA' && pass === 'FENTØRA') {
-                adminLoggedIn = true;
-                toggleMobileMenu();
-                document.getElementById('admin-dashboard-view').classList.remove('hidden');
-                renderAdminDashboard();
-                // clear inputs
-                document.getElementById('admin-user-input').value = '';
-                document.getElementById('admin-pass-input').value = '';
+            if (u === 'FENTØRA' && p === 'FENTØRA99') {
+                isAdminLoggedIn = true;
+                document.getElementById('admin-login-box').style.display = 'none';
+                document.getElementById('admin-logout-box').style.display = 'block';
+                closeNavDrawer();
+                openAdminDashboard();
+                showToast('Welcome Admin FENTØRA', 'success');
             } else {
-                alert('Invalid Admin Credentials! Username & Password must be exact.');
+                showToast('Invalid credentials (Hint: FENTØRA / FENTØRA99)', 'error');
             }
         }
 
         function handleAdminLogout() {
-            adminLoggedIn = false;
-            document.getElementById('admin-dashboard-view').classList.add('hidden');
-            switchView('store');
+            isAdminLoggedIn = false;
+            document.getElementById('admin-login-box').style.display = 'block';
+            document.getElementById('admin-logout-box').style.display = 'none';
+            document.getElementById('admin-user').value = '';
+            document.getElementById('admin-pass').value = '';
+            closeNavDrawer();
+            closeAdminDashboard();
+            showToast('Logged out successfully', 'success');
         }
 
-        function switchView(viewName) {
-            if (viewName === 'store') {
-                document.getElementById('admin-dashboard-view').classList.add('hidden');
+        function openAdminDashboard() {
+            if (!isAdminLoggedIn) {
+                openNavDrawer();
+                return;
             }
+            document.getElementById('admin-dashboard-modal').classList.add('open');
+            updateAdminDashboardData();
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('admin-dashboard-modal').classList.remove('open');
         }
 
         function switchAdminTab(tabName) {
-            document.querySelectorAll('.admin-pane').forEach(p => p.classList.add('hidden'));
-            document.querySelectorAll('.admin-tab').forEach(t => {
-                t.className = 'admin-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-900 text-slate-400 hover:text-white transition-all';
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.admin-pane').forEach(p => p.classList.remove('active'));
+
+            event.currentTarget.classList.add('active');
+            document.getElementById(`pane-${tabName}`).classList.add('active');
+        }
+
+        function populateAdminProductSelect() {
+            const sel = document.getElementById('admin-product-select');
+            sel.innerHTML = '';
+            products.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p.id;
+                opt.textContent = p.title;
+                sel.appendChild(opt);
             });
-
-            document.getElementById(`admin-pane-${tabName}`).classList.remove('hidden');
-            const activeTab = document.getElementById(`admin-tab-${tabName}`);
-            activeTab.className = 'admin-tab px-5 py-2.5 rounded-xl font-bold text-sm bg-cyan-500 text-black transition-all';
-
-            if (tabName === 'withdraw') {
-                updateAdminMetrics();
-            } else if (tabName === 'orders') {
-                renderAdminOrders();
-            }
+            updateAdminStockView();
         }
 
-        function renderAdminDashboard() {
-            renderAdminProductSelectList();
-            updateAdminMetrics();
-            renderAdminOrders();
-            if (selectedAdminProductId) {
-                selectAdminProduct(selectedAdminProductId);
-            }
-        }
-
-        function renderAdminProductSelectList() {
-            const listContainer = document.getElementById('admin-product-select-list');
-            listContainer.innerHTML = '';
-
-            PRODUCTS.forEach(p => {
-                const isSelected = selectedAdminProductId === p.id;
-                const div = document.createElement('div');
-                div.className = `p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${isSelected ? 'bg-cyan-500/10 border-cyan-500 text-white' : 'bg-slate-900/60 border-slate-800 text-slate-300 hover:bg-slate-800'}`;
-                div.onclick = () => selectAdminProduct(p.id);
-                div.innerHTML = `
-                    <span class="text-xs font-bold line-clamp-1">${p.name}</span>
-                    <span class="text-xs font-bold px-2 py-0.5 rounded ${p.stockQueue.length > 0 ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${p.stockQueue.length}</span>
-                `;
-                listContainer.appendChild(div);
-            });
-        }
-
-        function selectAdminProduct(productId) {
-            selectedAdminProductId = productId;
-            renderAdminProductSelectList();
-
-            const product = PRODUCTS.find(p => p.id === productId);
+        function updateAdminStockView() {
+            const prodId = document.getElementById('admin-product-select').value;
+            const product = products.find(p => p.id === prodId);
             if (!product) return;
 
-            document.getElementById('admin-stock-editor-empty').classList.add('hidden');
-            document.getElementById('admin-stock-editor-content').classList.remove('hidden');
-            document.getElementById('admin-editing-product-name').textContent = product.name;
-            document.getElementById('admin-editing-product-stock-count').textContent = `${product.stockQueue.length} in stock`;
-
-            const queueList = document.getElementById('admin-current-queue-list');
-            queueList.innerHTML = '';
-
+            document.getElementById('admin-queue-count').textContent = product.stockQueue.length;
+            const listContainer = document.getElementById('admin-queue-list');
+            
             if (product.stockQueue.length === 0) {
-                queueList.innerHTML = `<div class="text-xs text-slate-500 italic p-3 rounded-xl bg-black/30">Stock queue is currently empty. Add items above.</div>`;
+                listContainer.innerHTML = `<div style="padding: 0.5rem; color: var(--text-dim); font-size: 0.85rem;">Stock queue is empty.</div>`;
                 return;
             }
 
-            product.stockQueue.forEach((item, index) => {
-                const row = document.createElement('div');
-                row.className = 'p-2.5 rounded-xl bg-black/50 border border-white/5 font-mono text-xs text-slate-200 flex items-center justify-between';
-                row.innerHTML = `
-                    <span class="truncate pr-2">${index + 1}. ${item}</span>
-                    <button onclick="removeStockItem('${product.id}', ${index})" class="text-rose-400 hover:text-rose-300 px-2 py-1 rounded bg-rose-500/10 hover:bg-rose-500/20"><i class="fa-solid fa-trash"></i></button>
+            let html = '';
+            product.stockQueue.forEach((item, idx) => {
+                html += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--border-color); font-size: 0.85rem;">
+                        <span style="font-family: monospace; color: var(--accent-light);">${item}</span>
+                        <button class="close-btn" onclick="removeStockItem('${prodId}', ${idx})"><i data-lucide="x" style="width: 14px; height: 14px; color: var(--danger);"></i></button>
+                    </div>
                 `;
-                queueList.appendChild(row);
             });
+            listContainer.innerHTML = html;
+            lucide.createIcons();
         }
 
-        function handleAddStockItems() {
-            if (!selectedAdminProductId) return;
-            const textarea = document.getElementById('admin-new-stock-textarea');
-            const lines = textarea.value.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-
-            if (lines.length === 0) {
-                alert('Please enter at least one valid item line.');
+        function addStockToProduct() {
+            const prodId = document.getElementById('admin-product-select').value;
+            const textInput = document.getElementById('admin-stock-input').value;
+            const product = products.find(p => p.id === prodId);
+            
+            if (!product || !textInput.trim()) {
+                showToast('Please enter valid stock items.', 'error');
                 return;
             }
 
-            const product = PRODUCTS.find(p => p.id === selectedAdminProductId);
-            if (product) {
-                product.stockQueue.push(...lines);
-                textarea.value = '';
-                selectAdminProduct(selectedAdminProductId);
-                renderProducts();
-                updateAdminMetrics();
-                alert(`Successfully added ${lines.length} items to stock queue!`);
-            }
+            const lines = textInput.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            product.stockQueue.push(...lines);
+            document.getElementById('admin-stock-input').value = '';
+            
+            updateAdminStockView();
+            renderProducts();
+            showToast(`Added ${lines.length} items to stock queue!`, 'success');
         }
 
-        function removeStockItem(productId, index) {
-            const product = PRODUCTS.find(p => p.id === productId);
+        function removeStockItem(prodId, index) {
+            const product = products.find(p => p.id === prodId);
             if (product) {
                 product.stockQueue.splice(index, 1);
-                selectAdminProduct(productId);
+                updateAdminStockView();
                 renderProducts();
-                updateAdminMetrics();
+                showToast('Removed item from stock', 'success');
             }
         }
 
-        function clearCurrentProductStock() {
-            if (!selectedAdminProductId) return;
-            if (confirm('Are you sure you want to clear all stock for this product?')) {
-                const product = PRODUCTS.find(p => p.id === selectedAdminProductId);
-                if (product) {
-                    product.stockQueue = [];
-                    selectAdminProduct(selectedAdminProductId);
-                    renderProducts();
-                    updateAdminMetrics();
-                }
+        function clearProductStock() {
+            const prodId = document.getElementById('admin-product-select').value;
+            const product = products.find(p => p.id === prodId);
+            if (product) {
+                product.stockQueue = [];
+                updateAdminStockView();
+                renderProducts();
+                showToast('Cleared entire product stock', 'success');
             }
         }
 
-        function updateAdminMetrics() {
-            document.getElementById('admin-balance-display').textContent = `$${totalRevenue.toFixed(2)}`;
-            document.getElementById('admin-total-orders-count').textContent = ordersLog.length;
+        function updateAdminDashboardData() {
+            document.getElementById('admin-total-revenue').textContent = `$${totalRevenue.toFixed(2)}`;
+            document.getElementById('admin-available-balance').textContent = `$${availableBalance.toFixed(2)}`;
 
-            let totalStock = 0;
-            PRODUCTS.forEach(p => totalStock += p.stockQueue.length);
-            document.getElementById('admin-total-stock-count').textContent = totalStock;
-        }
-
-        function renderAdminOrders() {
-            const tbody = document.getElementById('admin-orders-table-body');
-            tbody.innerHTML = '';
-
-            if (ordersLog.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="px-6 py-8 text-center text-slate-500">No orders recorded yet.</td></tr>`;
+            const tbody = document.getElementById('admin-orders-table');
+            if (orders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No orders recorded yet.</td></tr>`;
                 return;
             }
 
-            ordersLog.forEach(ord => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-900/50 transition-colors';
-                tr.innerHTML = `
-                    <td class="px-6 py-4 font-mono font-bold text-cyan-400">${ord.id}</td>
-                    <td class="px-6 py-4 font-medium text-white">${ord.productName}</td>
-                    <td class="px-6 py-4 font-bold text-emerald-400">$${ord.price.toFixed(2)}</td>
-                    <td class="px-6 py-4 font-mono text-xs text-slate-300">${ord.credential}</td>
-                    <td class="px-6 py-4 text-xs text-slate-500">${ord.time}</td>
+            let html = '';
+            orders.forEach(o => {
+                html += `
+                    <tr>
+                        <td style="font-family: monospace; font-weight: 700;">${o.id}</td>
+                        <td style="color: var(--text-muted);">${o.date}</td>
+                        <td>${o.email}</td>
+                        <td>${o.product}</td>
+                        <td style="font-weight: 700; color: var(--success);">$${o.amount.toFixed(2)}</td>
+                        <td><span style="background: var(--bg-card); padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">${o.method}</span></td>
+                    </tr>
                 `;
-                tbody.appendChild(tr);
             });
+            tbody.innerHTML = html;
         }
 
-        function handleWithdraw() {
+        function updatePayoutFields() {
             const method = document.getElementById('payout-method').value;
-            const dest = document.getElementById('payout-destination').value.trim();
-            const amount = parseFloat(document.getElementById('payout-amount').value);
-
-            if (!dest) {
-                alert('Please enter a valid destination address/account.');
-                return;
-            }
-            if (isNaN(amount) || amount <= 0) {
-                alert('Please enter a valid withdrawal amount.');
-                return;
-            }
-            if (amount > totalRevenue) {
-                alert('Withdrawal amount exceeds available balance.');
-                return;
-            }
-
-            totalRevenue -= amount;
-            document.getElementById('payout-destination').value = '';
-            document.getElementById('payout-amount').value = '';
-            updateAdminMetrics();
-            alert(`Successfully requested payout of $${amount.toFixed(2)} to ${method.toUpperCase()} (${dest})!`);
-        }
-
-        // --- FAQ & TRUST MODAL HELPERS ---
-        function toggleFaq(btn) {
-            const content = btn.nextElementSibling;
-            const icon = btn.querySelector('.fa-chevron-down');
-            if (content.classList.contains('hidden')) {
-                content.classList.remove('hidden');
-                icon.style.transform = 'rotate(180deg)';
+            const group = document.getElementById('payout-destination-group');
+            if (method === 'CashApp') {
+                group.innerHTML = `<label>Cash App Cashtag</label><input type="text" id="payout-destination" class="form-control" placeholder="$YourCashtag">`;
+            } else if (method === 'PayPal') {
+                group.innerHTML = `<label>PayPal Email</label><input type="email" id="payout-destination" class="form-control" placeholder="email@domain.com">`;
+            } else if (method === 'Crypto') {
+                group.innerHTML = `<label>Crypto Wallet Address (BTC / LTC / USDT)</label><input type="text" id="payout-destination" class="form-control" placeholder="Wallet Address">`;
             } else {
-                content.classList.add('hidden');
-                icon.style.transform = 'rotate(0deg)';
+                group.innerHTML = `<label>Bank Account & Routing Number</label><input type="text" id="payout-destination" class="form-control" placeholder="Account / Routing info">`;
             }
         }
 
-        function openTrustModal(e) {
-            e.preventDefault();
-            document.getElementById('trust-modal').classList.remove('hidden');
+        function requestPayout() {
+            const amt = parseFloat(document.getElementById('payout-amount').value);
+            if (isNaN(amt) || amt <= 0) {
+                showToast('Please enter a valid payout amount.', 'error');
+                return;
+            }
+            if (amt > availableBalance) {
+                showToast('Insufficient available balance.', 'error');
+                return;
+            }
+
+            availableBalance -= amt;
+            document.getElementById('admin-available-balance').textContent = `$${availableBalance.toFixed(2)}`;
+            document.getElementById('payout-amount').value = '';
+            showToast(`Payout request of $${amt.toFixed(2)} submitted successfully!`, 'success');
         }
 
-        function closeTrustModal() {
-            document.getElementById('trust-modal').classList.add('hidden');
+        // --- FAQ ACCORDION ---
+        function toggleFaq(el) {
+            el.classList.toggle('active');
+        }
+
+        // --- TOAST NOTIFICATIONS ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let iconName = type === 'success' ? 'check-circle' : 'alert-circle';
+            toast.innerHTML = `<i data-lucide="${iconName}" style="width: 18px; height: 18px; color: var(--${type === 'success' ? 'success' : 'danger'});"></i> ${message}`;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
         }
     </script>
 </body>
