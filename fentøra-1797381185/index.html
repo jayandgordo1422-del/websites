@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FENTØRA.FENTØRA.COM — Premium Fortnite Accounts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #060810;
+            --bg-card: #0c101d;
+            --bg-card-hover: #12182c;
+            --border-color: #1e2642;
+            --border-glow: rgba(59, 130, 246, 0.3);
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-purple: #8b5cf6;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Glassmorphism & Glow effects */
+        .glass-nav {
+            background: rgba(6, 8, 16, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(12, 16, 29, 0.95) 0%, rgba(8, 11, 20, 0.95) 100%);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .glow-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .glow-btn:hover:not(:disabled) {
+            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.6);
+            transform: translateY(-1px);
+        }
+
+        .glow-btn:disabled {
+            background: #1e293b;
+            color: #64748b;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060810;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e2642;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+
+        /* Modal animations */
+        .modal-backdrop {
+            background: rgba(3, 5, 10, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        .bg-pulse {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+
+    <!-- Ambient background glow elements -->
+    <div class="fixed top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none bg-pulse"></div>
+    <div class="fixed top-1/3 right-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl pointer-events-none bg-pulse" style="animation-delay: 2s;"></div>
+
+    <!-- BRAND NAVBAR -->
+    <header class="sticky top-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo & Brand -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('home')">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 p-[1px] shadow-lg shadow-blue-500/30">
+                    <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center font-extrabold text-lg text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
+                        F
+                    </div>
+                </div>
+                <div>
+                    <span class="font-extrabold tracking-wider text-lg text-white">FENTØRA<span class="text-blue-500">.</span></span>
+                    <div class="text-[10px] text-blue-400 font-semibold tracking-widest uppercase mono">FENTØRA.COM</div>
+                </div>
+            </div>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#products" onclick="setActiveTab('All')" class="hover:text-blue-400 transition">Store</a>
+                <a href="#features" class="hover:text-blue-400 transition">Why Us</a>
+                <a href="#reviews" class="hover:text-blue-400 transition">Reviews</a>
+                <a href="#faq" class="hover:text-blue-400 transition">FAQ</a>
+            </nav>
+
+            <!-- Actions: Shield, Cart, Hamburger -->
+            <div class="flex items-center gap-3">
+                <button class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold hover:bg-blue-500/20 transition">
+                    <i class="fa-solid fa-shield-halved"></i> Verified Store
+                </button>
+
+                <!-- Cart Button -->
+                <button onclick="toggleCartModal(true)" class="relative p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:border-blue-500/50 hover:text-blue-400 transition flex items-center justify-center">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-blue-600 text-white font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#060810] shadow">0</span>
+                </button>
+
+                <!-- Hamburger Menu Trigger -->
+                <button onclick="toggleDrawer(true)" class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-200 hover:border-blue-500/50 hover:text-blue-400 transition flex items-center justify-center text-lg">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-16 pb-12 px-4 sm:px-6 lg:px-8 overflow-hidden text-center">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span> Instant Delivery • 24/7 Support • Verified Stock
+            </div>
+            <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                Elite Fortnite Accounts at <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400">Unbeatable Prices</span>
+            </h1>
+            <p class="text-base sm:text-lg text-slate-400 mb-8 max-w-2xl mx-auto">
+                Discover rare season skins, exclusive outfits, and high-tier accounts delivered securely and instantly to your inbox upon purchase.
+            </p>
+
+            <!-- Search & Filter Bar -->
+            <div class="max-w-2xl mx-auto glass-card p-2 rounded-2xl flex flex-col sm:flex-row gap-3 shadow-2xl">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input type="text" id="search-input" oninput="handleSearch()" placeholder="Search Sparkle Specialist, Black Knight, Mako..." class="w-full bg-transparent pl-11 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none">
+                </div>
+                <div class="flex items-center gap-2 justify-end sm:justify-start px-2 border-t sm:border-t-0 sm:border-l border-slate-800 pt-2 sm:pt-0">
+                    <label class="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-300 select-none">
+                        <input type="checkbox" id="in-stock-toggle" onchange="handleStockFilter()" class="w-4 h-4 rounded bg-slate-900 border-slate-700 text-blue-600 focus:ring-blue-500 focus:ring-offset-slate-900 cursor-pointer">
+                        In Stock Only
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BADGES SECTION -->
+    <section class="py-8 border-y border-slate-800/60 bg-slate-950/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="p-4 flex flex-col items-center">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg mb-3">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="font-bold text-white text-sm">Instant Delivery</div>
+                <div class="text-xs text-slate-400 mt-1">Automated dispatch in seconds</div>
+            </div>
+            <div class="p-4 flex flex-col items-center">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg mb-3">
+                    <i class="fa-solid fa-shield-check"></i>
+                </div>
+                <div class="font-bold text-white text-sm">Secure Checkout</div>
+                <div class="text-xs text-slate-400 mt-1">Encrypted payment gateways</div>
+            </div>
+            <div class="p-4 flex flex-col items-center">
+                <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg mb-3">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div class="font-bold text-white text-sm">24/7 Support</div>
+                <div class="text-xs text-slate-400 mt-1">Discord & Live ticket help</div>
+            </div>
+            <div class="p-4 flex flex-col items-center">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg mb-3">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </div>
+                <div class="font-bold text-white text-sm">Replacement Guarantee</div>
+                <div class="text-xs text-slate-400 mt-1">Valid warranty on all items</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN PRODUCTS SECTION -->
+    <main id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1 w-full">
+        <!-- Category Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar">
+            <button onclick="setActiveTab('All')" class="category-tab px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition active-tab bg-blue-600 text-white shadow-lg shadow-blue-600/25">All Products</button>
+            <button onclick="setActiveTab('Rare Season 2')" class="category-tab px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white border border-slate-800">Fortnite Rare Season 2 Accounts</button>
+            <button onclick="setActiveTab('Rare Season 3')" class="category-tab px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white border border-slate-800">Fortnite Rare Season 3 Accounts</button>
+            <button onclick="setActiveTab('Random Skinned')" class="category-tab px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white border border-slate-800">Fortnite Random Skinned Accounts</button>
+            <button onclick="setActiveTab('Exclusive')" class="category-tab px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white border border-slate-800">Fortnite Exclusive Accounts</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Dynamically populated via JavaScript -->
+        </div>
+    </main>
+
+    <!-- REVIEWS SECTION -->
+    <section id="reviews" class="py-16 border-t border-slate-800/60 bg-slate-950/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Customer Feedback</span>
+                <h2 class="text-3xl font-extrabold text-white mt-2">Trusted by Thousands of Gamers</h2>
+                <p class="text-slate-400 text-sm mt-2">Read genuine reviews from customers who bought verified accounts from FENTØRA.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl relative">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm italic mb-6">"Got my Black Knight account instantly after checkout! Works perfectly and login details were delivered immediately. Legend!"</p>
+                    <div class="flex items-center justify-between border-t border-slate-800/80 pt-4">
+                        <div>
+                            <div class="font-bold text-white text-sm">Alex M.</div>
+                            <div class="text-xs text-blue-400">Verified Buyer</div>
+                        </div>
+                        <span class="text-xs text-slate-500 mono">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl relative">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm italic mb-6">"Bought the Sparkle Specialist random account. Super cheap and delivered right on screen. Will definitely buy again."</p>
+                    <div class="flex items-center justify-between border-t border-slate-800/80 pt-4">
+                        <div>
+                            <div class="font-bold text-white text-sm">Jordan K.</div>
+                            <div class="text-xs text-blue-400">Verified Buyer</div>
+                        </div>
+                        <span class="text-xs text-slate-500 mono">Yesterday</span>
+                    </div>
+                </div>
+                <div class="glass-card p-6 rounded-2xl relative">
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-4">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-slate-300 text-sm italic mb-6">"Fastest delivery service on the market. Support helped me instantly when I had a question about login. 10/10."</p>
+                    <div class="flex items-center justify-between border-t border-slate-800/80 pt-4">
+                        <div>
+                            <div class="font-bold text-white text-sm">Liam R.</div>
+                            <div class="text-xs text-blue-400">Verified Buyer</div>
+                        </div>
+                        <span class="text-xs text-slate-500 mono">3 days ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ ACCORDION SECTION -->
+    <section id="faq" class="py-16 border-t border-slate-800/60">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-blue-400 font-bold text-xs uppercase tracking-widest">Got Questions?</span>
+                <h2 class="text-3xl font-extrabold text-white mt-2">Frequently Asked Questions</h2>
+            </div>
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-semibold text-white flex items-center justify-between hover:text-blue-400 transition">
+                        <span>How do I receive my account after purchase?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-sm text-slate-400 border-t border-slate-800/60 pt-3">
+                        Delivery is 100% instant! As soon as your payment is confirmed, the account credentials (Email:Password) appear directly on your screen and are ready to be used.
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-semibold text-white flex items-center justify-between hover:text-blue-400 transition">
+                        <span>What does NFA / Verified mean?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-sm text-slate-400 border-t border-slate-800/60 pt-3">
+                        NFA accounts are non-full-access accounts that provide you full login access to play Fortnite on your device. They are checked for validity prior to stocking.
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-semibold text-white flex items-center justify-between hover:text-blue-400 transition">
+                        <span>Are there any refunds or replacements?</span>
+                        <i class="fa-solid fa-chevron-down transition-transform duration-200"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-sm text-slate-400 border-t border-slate-800/60 pt-3">
+                        Yes! If an account is invalid upon your initial login attempt, our replacement guarantee covers you instantly. Contact support or open a ticket.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-800 bg-slate-950/80 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-400 p-[1px]">
+                    <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center font-extrabold text-sm text-white">
+                        F
+                    </div>
+                </div>
+                <div>
+                    <span class="font-extrabold tracking-wider text-white">FENTØRA.FENTØRA.COM</span>
+                    <div class="text-xs text-slate-500">© 2025 All rights reserved.</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-6 text-xs text-slate-400">
+                <a href="#" class="hover:text-blue-400 transition">Terms of Service</a>
+                <a href="#" class="hover:text-blue-400 transition">Privacy Policy</a>
+                <a href="#" class="hover:text-blue-400 transition">Discord Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OUT NAVIGATION DRAWER & ADMIN LOGIN -->
+    <div id="drawer" class="fixed inset-0 z-50 pointer-events-none transition-opacity duration-300 opacity-0">
+        <div class="absolute inset-0 modal-backdrop pointer-events-auto" onclick="toggleDrawer(false)"></div>
+        <div id="drawer-panel" class="absolute top-0 right-0 h-full w-80 max-w-full bg-[#0c101d] border-l border-slate-800 shadow-2xl p-6 flex flex-col pointer-events-auto transform translate-x-full transition-transform duration-300">
+            <div class="flex items-center justify-between pb-6 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <span class="font-extrabold text-white text-lg">FENTØRA</span>
+                    <span class="text-xs text-blue-400 mono">v2.4</span>
+                </div>
+                <button onclick="toggleDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="py-6 flex-1 space-y-4">
+                <a href="#products" onclick="toggleDrawer(false); setActiveTab('All')" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/50 hover:bg-slate-900 text-slate-200 font-medium text-sm transition">
+                    <i class="fa-solid fa-store text-blue-500 w-5"></i> Store Catalog
+                </a>
+                <a href="#reviews" onclick="toggleDrawer(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/50 hover:bg-slate-900 text-slate-200 font-medium text-sm transition">
+                    <i class="fa-solid fa-star text-amber-500 w-5"></i> Customer Reviews
+                </a>
+                <a href="#faq" onclick="toggleDrawer(false)" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-900/50 hover:bg-slate-900 text-slate-200 font-medium text-sm transition">
+                    <i class="fa-solid fa-circle-question text-cyan-500 w-5"></i> FAQ & Help
+                </a>
+                <div class="pt-4 border-t border-slate-800">
+                    <button onclick="openAdminLoginModal()" class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600/10 border border-blue-500/30 text-blue-400 hover:bg-blue-600/20 font-semibold text-sm transition">
+                        <i class="fa-solid fa-lock"></i> Admin Login
+                    </button>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+                Secured by FENTØRA Guard
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 modal-backdrop pointer-events-auto" onclick="closeAdminLoginModal()"></div>
+        <div class="relative z-10 w-full max-w-md glass-card rounded-2xl p-6 shadow-2xl pointer-events-auto transform scale-95 transition-transform duration-300" id="admin-login-box">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span class="font-bold text-white text-base">Admin Portal Login</span>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Username</label>
+                    <input type="text" id="admin-user" required class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Password</label>
+                    <input type="password" id="admin-pass" required class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                </div>
+                <div id="login-error" class="text-rose-400 text-xs hidden">Invalid username or password.</div>
+                <button type="submit" class="w-full glow-btn text-white font-semibold py-3 rounded-xl text-sm transition">Authenticate</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD MODAL -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 modal-backdrop pointer-events-auto" onclick="toggleAdminDashboard(false)"></div>
+        <div class="relative z-10 w-full max-w-5xl h-[85vh] glass-card rounded-2xl flex flex-col shadow-2xl pointer-events-auto transform scale-95 transition-transform duration-300 overflow-hidden" id="admin-dashboard-box">
+            <!-- Dashboard Header -->
+            <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-white text-base">FENTØRA Admin Dashboard</span>
+                        <div class="text-[10px] text-blue-400 mono">Logged in as FENTØRA</div>
+                    </div>
+                </div>
+                <button onclick="toggleAdminDashboard(false)" class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Dashboard Tabs -->
+            <div class="flex items-center gap-2 px-6 pt-4 border-b border-slate-800 bg-slate-950/30 overflow-x-auto no-scrollbar">
+                <button onclick="switchAdminTab('stock')" id="admin-tab-stock" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold border-b-2 border-blue-500 text-blue-400 bg-slate-900/40">Stock Manager</button>
+                <button onclick="switchAdminTab('payout')" id="admin-tab-payout" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white">Withdrawals & Balance</button>
+                <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white">Order Logs</button>
+            </div>
+
+            <!-- Dashboard Content Area -->
+            <div class="flex-1 p-6 overflow-y-auto">
+                <!-- Tab A: Stock Manager -->
+                <div id="admin-content-stock" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Product Selection -->
+                        <div class="md:col-span-1 space-y-4">
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Select Product</label>
+                            <div id="admin-product-list" class="space-y-2 max-h-[400px] overflow-y-auto pr-2">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                        <!-- Stock Queue Input & Current Items -->
+                        <div class="md:col-span-2 space-y-4 bg-slate-900/40 border border-slate-800/80 p-5 rounded-2xl">
+                            <div>
+                                <h3 id="selected-product-title" class="font-bold text-white text-base">Select a product to manage stock</h3>
+                                <p class="text-xs text-slate-400 mt-1">Paste account items (Email:Password) below, exactly one per line.</p>
+                            </div>
+                            <div id="stock-manager-active" class="hidden space-y-4">
+                                <div>
+                                    <textarea id="stock-input-textarea" rows="4" placeholder="email1@gmail.com:password123&#10;email2@gmail.com:password456" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs mono text-white placeholder-slate-600 focus:outline-none focus:border-blue-500"></textarea>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button onclick="addStockItems()" class="px-4 py-2.5 rounded-xl glow-btn text-white text-xs font-semibold transition">Add Stock Items</button>
+                                    <button onclick="clearProductStock()" class="px-4 py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-semibold hover:bg-rose-500/20 transition">Clear All Stock</button>
+                                </div>
+                                <div class="pt-4 border-t border-slate-800">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="text-xs font-semibold text-slate-300">Currently Stocked Items (<span id="current-stock-count">0</span>)</span>
+                                    </div>
+                                    <div id="current-stock-items-list" class="space-y-2 max-h-[180px] overflow-y-auto pr-2">
+                                        <!-- Stocked items list -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab B: Withdrawals & Balance -->
+                <div id="admin-content-payout" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="glass-card p-6 rounded-2xl border border-blue-500/30">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider">Total Revenue / Balance</div>
+                            <div id="admin-balance" class="text-3xl font-extrabold text-white mt-2 mono">$0.00</div>
+                            <div class="text-xs text-emerald-400 mt-1 flex items-center gap-1"><i class="fa-solid fa-arrow-up"></i> Instant Payout Ready</div>
+                        </div>
+                        <div class="md:col-span-2 glass-card p-6 rounded-2xl space-y-4">
+                            <h3 class="font-bold text-white text-sm">Request Withdrawal</h3>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                <button onclick="selectPayoutMethod('Cash App')" id="payout-btn-Cash App" class="payout-method-btn p-3 rounded-xl border border-blue-500 bg-blue-500/10 text-white text-xs font-semibold flex flex-col items-center gap-2">
+                                    <i class="fa-solid fa-dollar-sign text-base"></i> Cash App
+                                </button>
+                                <button onclick="selectPayoutMethod('PayPal')" id="payout-btn-PayPal" class="payout-method-btn p-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-400 text-xs font-semibold flex flex-col items-center gap-2 hover:border-slate-700">
+                                    <i class="fa-brands fa-paypal text-base"></i> PayPal
+                                </button>
+                                <button onclick="selectPayoutMethod('Crypto')" id="payout-btn-Crypto" class="payout-method-btn p-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-400 text-xs font-semibold flex flex-col items-center gap-2 hover:border-slate-700">
+                                    <i class="fa-brands fa-bitcoin text-base"></i> Crypto
+                                </button>
+                                <button onclick="selectPayoutMethod('Bank')" id="payout-btn-Bank" class="payout-method-btn p-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-400 text-xs font-semibold flex flex-col items-center gap-2 hover:border-slate-700">
+                                    <i class="fa-solid fa-building-columns text-base"></i> Bank
+                                </button>
+                            </div>
+                            <div>
+                                <label id="payout-destination-label" class="block text-xs font-medium text-slate-400 mb-1">Cash App ($Cashtag)</label>
+                                <input type="text" id="payout-destination-input" placeholder="$YourCashtag" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-blue-500">
+                            </div>
+                            <button onclick="requestWithdrawal()" class="w-full glow-btn text-white font-semibold py-3 rounded-xl text-sm transition">Withdraw Balance</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab C: Order Logs -->
+                <div id="admin-content-orders" class="hidden space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-white text-sm">Recent Order Logs</h3>
+                        <span class="text-xs text-slate-400 mono" id="total-orders-count">0 orders total</span>
+                    </div>
+                    <div class="glass-card rounded-xl overflow-hidden">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-800 bg-slate-950/80 text-[11px] text-slate-400 uppercase tracking-wider">
+                                    <th class="p-3">Order ID</th>
+                                    <th class="p-3">Product</th>
+                                    <th class="p-3">Price</th>
+                                    <th class="p-3">Delivered Item</th>
+                                    <th class="p-3">Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-table-body" class="text-xs divide-y divide-slate-800/60">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART / CHECKOUT MODAL -->
+    <div id="cart-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 modal-backdrop pointer-events-auto" onclick="toggleCartModal(false)"></div>
+        <div class="relative z-10 w-full max-w-lg glass-card rounded-2xl p-6 shadow-2xl pointer-events-auto transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]" id="cart-box">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-cart-shopping text-blue-500"></i>
+                    <span class="font-bold text-white text-base">Your Shopping Cart</span>
+                </div>
+                <button onclick="toggleCartModal(false)" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="cart-items-container" class="py-4 flex-1 overflow-y-auto space-y-3">
+                <!-- Cart items populated here -->
+            </div>
+            <div class="pt-4 border-t border-slate-800 space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-slate-400">Total Amount:</span>
+                    <span id="cart-total-price" class="font-bold text-white text-base mono">$0.00</span>
+                </div>
+                <button onclick="checkout()" id="checkout-btn" class="w-full glow-btn text-white font-semibold py-3 rounded-xl text-sm transition">Complete Secure Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PURCHASE SUCCESS / INSTANT DELIVERY MODAL -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 modal-backdrop pointer-events-auto" onclick="toggleSuccessModal(false)"></div>
+        <div class="relative z-10 w-full max-w-lg glass-card rounded-2xl p-6 shadow-2xl pointer-events-auto transform scale-95 transition-transform duration-300 space-y-4" id="success-box">
+            <div class="text-center space-y-2">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-extrabold text-white text-lg">Order Successful!</h3>
+                <p class="text-xs text-slate-400">Your instant delivery items are ready below:</p>
+            </div>
+            <div id="delivered-items-container" class="space-y-3 max-h-[250px] overflow-y-auto pr-2">
+                <!-- Delivered items -->
+            </div>
+            <button onclick="toggleSuccessModal(false)" class="w-full glow-btn text-white font-semibold py-3 rounded-xl text-sm transition">Close & Enjoy</button>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // STRICT 0 INITIAL STOCK: Every product starts with stockQueue: []
+        const products = [
+            // Fortnite Rare Season 2 Accounts
+            {
+                id: 's2-sparkle',
+                name: 'Sparkle Specialist Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Rare Season 2',
+                price: 6.48,
+                oldPrice: 4.97,
+                badge: 'Sparkle Specialist',
+                stockQueue: []
+            },
+            {
+                id: 's2-blackknight',
+                name: 'Black Knight Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Rare Season 2',
+                price: 9.98,
+                oldPrice: 9.98,
+                badge: 'Black Knight',
+                stockQueue: []
+            },
+            {
+                id: 's2-bluesquire',
+                name: 'Blue Squire Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Rare Season 2',
+                price: 0.88,
+                oldPrice: 1.18,
+                badge: 'Blue Squire',
+                stockQueue: []
+            },
+            {
+                id: 's2-mako',
+                name: 'Mako Glider Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Rare Season 2',
+                price: 0.88,
+                oldPrice: 0.98,
+                badge: 'Mako Glider',
+                stockQueue: []
+            },
+
+            // Fortnite Random Skinned Accounts
+            {
+                id: 'rand-1-20',
+                name: '1-20 Skinned Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Random Skinned',
+                price: 0.04,
+                oldPrice: 0.14,
+                badge: '1-20 Skins',
+                stockQueue: []
+            },
+            {
+                id: 'rand-6-20',
+                name: '6-20 Skinned Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Random Skinned',
+                price: 0.09,
+                oldPrice: null,
+                badge: 'Mystery Box',
+                stockQueue: []
+            },
+            {
+                id: 'rand-20-50',
+                name: '20-50 Skinned Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Random Skinned',
+                price: 0.14,
+                oldPrice: 0.34,
+                badge: '20-50 Skins',
+                stockQueue: []
+            },
+
+            // Fortnite Rare Season 3 Accounts
+            {
+                id: 's3-reaper',
+                name: 'John Wick / Reaper Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Rare Season 3',
+                price: 0.29,
+                oldPrice: 0.59,
+                badge: 'Season 3 NFA',
+                stockQueue: []
+            },
+            {
+                id: 's3-elite',
+                name: 'Elite Agent Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Rare Season 3',
+                price: 0.48,
+                oldPrice: 0.88,
+                badge: 'Elite Agent',
+                stockQueue: []
+            },
+            {
+                id: 's3-rust',
+                name: 'Rust Lord Tier 100 Account [VERIFIED/UNVERIFIED]',
+                category: 'Rare Season 3',
+                price: 0.38,
+                oldPrice: 0.68,
+                badge: 'Rust Lord',
+                stockQueue: []
+            },
+
+            // Fortnite Exclusive Accounts
+            {
+                id: 'exc-travis',
+                name: 'Travis Scott Outfit Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Exclusive',
+                price: 0.49,
+                oldPrice: 0.89,
+                badge: 'Travis Scott',
+                stockQueue: []
+            },
+            {
+                id: 'exc-galaxy',
+                name: 'Samsung Galaxy Skin Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Exclusive',
+                price: 0.39,
+                oldPrice: 0.79,
+                badge: 'Galaxy Skin',
+                stockQueue: []
+            },
+            {
+                id: 'exc-ikonik',
+                name: 'IKONIK / Scenario Emote Account [VERIFIED/UNVERIFIED]',
+                category: 'Exclusive',
+                price: 0.29,
+                oldPrice: 0.59,
+                badge: 'IKONIK',
+                stockQueue: []
+            },
+            {
+                id: 'exc-wonder',
+                name: 'Wonder / Honor Guard Outfit Account [VERIFIED/UNVERIFIED]',
+                category: 'Exclusive',
+                price: 0.19,
+                oldPrice: 0.39,
+                badge: 'Wonder',
+                stockQueue: []
+            },
+            {
+                id: 'exc-wildcat',
+                name: 'Wildcat Bundle Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Exclusive',
+                price: 0.24,
+                oldPrice: 0.48,
+                badge: 'Wildcat',
+                stockQueue: []
+            },
+            {
+                id: 'exc-glow',
+                name: 'Glow Skin Random Account [VERIFIED/UNVERIFIED]',
+                category: 'Exclusive',
+                price: 0.14,
+                oldPrice: 0.29,
+                badge: 'Glow Skin',
+                stockQueue: []
+            }
+        ];
+
+        let cart = [];
+        let orders = [];
+        let totalRevenue = 0.00;
+        let activeCategory = 'All';
+        let selectedAdminProductId = null;
+        let currentPayoutMethod = 'Cash App';
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderAdminProductList();
+        });
+
+        // Render Product Catalog
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const searchQuery = document.getElementById('search-input').value.toLowerCase();
+            const inStockOnly = document.getElementById('in-stock-toggle').checked;
+
+            const filtered = products.filter(p => {
+                const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.badge.toLowerCase().includes(searchQuery);
+                const stockCount = p.stockQueue.length;
+                const matchesStock = !inStockOnly || stockCount > 0;
+                return matchesCat && matchesSearch && matchesStock;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center text-slate-500">
+                        <i class="fa-solid fa-box-open text-4xl mb-3"></i>
+                        <div class="text-sm">No products found matching your criteria.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const stock = p.stockQueue.length;
+                const isOutOfStock = stock === 0;
+
+                return `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between relative group">
+                        <!-- Top Badge / Stock -->
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-bold tracking-wide uppercase mono">${p.badge}</span>
+                                <span class="text-xs font-semibold mono ${isOutOfStock ? 'text-rose-400' : 'text-emerald-400'}">
+                                    ${stock} In Stock
+                                </span>
+                            </div>
+
+                            <!-- Image / Illustration placeholder box -->
+                            <div class="w-full h-36 rounded-xl bg-gradient-to-br from-slate-900 to-slate-950 border border-slate-800/80 flex items-center justify-center mb-4 relative overflow-hidden group-hover:border-blue-500/40 transition">
+                                <div class="absolute inset-0 bg-blue-600/5 group-hover:bg-blue-600/10 transition"></div>
+                                <i class="fa-solid fa-gamepad text-3xl text-blue-500/60 group-hover:scale-110 transition duration-300"></i>
+                            </div>
+
+                            <h3 class="font-bold text-white text-sm mb-3 line-clamp-2">${p.name}</h3>
+                        </div>
+
+                        <!-- Price & Action Button -->
+                        <div>
+                            <div class="flex items-baseline gap-2 mb-4">
+                                <span class="text-lg font-extrabold text-white mono">$${p.price.toFixed(2)}</span>
+                                ${p.oldPrice ? `<span class="text-xs text-slate-500 line-through mono">$${p.oldPrice.toFixed(2)}</span>` : ''}
+                            </div>
+
+                            <button onclick="addToCart('${p.id}')" ${isOutOfStock ? 'disabled' : ''} class="w-full py-2.5 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 ${isOutOfStock ? 'bg-slate-900 border border-slate-800 text-slate-600 cursor-not-allowed' : 'glow-btn text-white'} transition">
+                                <i class="fa-solid fa-cart-plus"></i> ${isOutOfStock ? 'Out of Stock' : 'Add to Cart'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function setActiveTab(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.category-tab').forEach(btn => {
+                if (btn.textContent.includes(cat) || (cat === 'All' && btn.textContent === 'All Products')) {
+                    btn.className = 'category-tab px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-blue-600 text-white shadow-lg shadow-blue-600/25';
+                } else {
+                    btn.className = 'category-tab px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition bg-slate-900 text-slate-400 hover:bg-slate-800 hover:text-white border border-slate-800';
+                }
+            });
+            renderProducts();
+        }
+
+        function handleSearch() {
+            renderProducts();
+        }
+
+        function handleStockFilter() {
+            renderProducts();
+        }
+
+        // Cart Logic
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product || product.stockQueue.length === 0) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                if (existing.quantity < product.stockQueue.length) {
+                    existing.quantity++;
+                }
+            } else {
+                cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+            }
+            updateCartBadge();
+            toggleCartModal(true);
+            renderCartItems();
+        }
+
+        function updateCartBadge() {
+            const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+        }
+
+        function toggleCartModal(open) {
+            const modal = document.getElementById('cart-modal');
+            const box = document.getElementById('cart-box');
+            if (open) {
+                renderCartItems();
+                modal.classList.remove('pointer-events-none', 'opacity-0');
+                box.classList.remove('scale-95');
+            } else {
+                modal.classList.add('pointer-events-none', 'opacity-0');
+                box.classList.add('scale-95');
+            }
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-slate-500 text-sm">Your cart is currently empty.</div>`;
+                document.getElementById('cart-total-price').textContent = '$0.00';
+                checkoutBtn.disabled = true;
+                checkoutBtn.className = 'w-full py-3 rounded-xl font-semibold text-sm bg-slate-900 border border-slate-800 text-slate-600 cursor-not-allowed';
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            checkoutBtn.className = 'w-full glow-btn text-white font-semibold py-3 rounded-xl text-sm transition';
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div>
+                            <div class="font-bold text-white text-xs max-w-[200px] sm:max-w-xs truncate">${item.name}</div>
+                            <div class="text-xs text-blue-400 mono mt-0.5">$${item.price.toFixed(2)} x ${item.quantity}</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-bold text-white text-xs mono">$${subtotal.toFixed(2)}</span>
+                            <button onclick="removeFromCart('${item.id}')" class="text-slate-500 hover:text-rose-400 transition"><i class="fa-solid fa-trash text-xs"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cart-total-price').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartBadge();
+            renderCartItems();
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+
+            let deliveredItems = [];
+            let orderTotal = 0;
+
+            cart.forEach(cartItem => {
+                const product = products.find(p => p.id === cartItem.id);
+                for (let i = 0; i < cartItem.quantity; i++) {
+                    if (product.stockQueue.length > 0) {
+                        const itemDelivered = product.stockQueue.shift(); // POP exactly next item
+                        deliveredItems.push({
+                            productName: product.name,
+                            credential: itemDelivered
+                        });
+                        orderTotal += product.price;
+                    }
+                }
+            });
+
+            totalRevenue += orderTotal;
+            document.getElementById('admin-balance').textContent = `$${totalRevenue.toFixed(2)}`;
+
+            // Log order
+            const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+            orders.unshift({
+                id: orderId,
+                product: deliveredItems.map(d => d.productName).join(', '),
+                price: orderTotal,
+                delivered: deliveredItems.map(d => d.credential).join(' | '),
+                time: new Date().toLocaleTimeString()
+            });
+
+            cart = [];
+            updateCartBadge();
+            toggleCartModal(false);
+            renderProducts();
+            renderAdminOrders();
+            if (selectedAdminProductId) selectAdminProduct(selectedAdminProductId);
+
+            // Show success modal with exact delivered credentials
+            showDeliveredModal(deliveredItems);
+        }
+
+        function showDeliveredModal(deliveredItems) {
+            const container = document.getElementById('delivered-items-container');
+            container.innerHTML = deliveredItems.map(d => `
+                <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                    <div class="text-[10px] text-blue-400 font-bold uppercase">${d.productName}</div>
+                    <div class="text-xs mono text-emerald-300 bg-slate-950 p-2.5 rounded-lg select-all border border-slate-800/80">${d.credential}</div>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('success-modal');
+            const box = document.getElementById('success-box');
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            box.classList.remove('scale-95');
+        }
+
+        function toggleSuccessModal(open) {
+            const modal = document.getElementById('success-modal');
+            const box = document.getElementById('success-box');
+            if (open) {
+                modal.classList.remove('pointer-events-none', 'opacity-0');
+                box.classList.remove('scale-95');
+            } else {
+                modal.classList.add('pointer-events-none', 'opacity-0');
+                box.classList.add('scale-95');
+            }
+        }
+
+        // Navigation Drawer
+        function toggleDrawer(open) {
+            const drawer = document.getElementById('drawer');
+            const panel = document.getElementById('drawer-panel');
+            if (open) {
+                drawer.classList.remove('pointer-events-none', 'opacity-0');
+                panel.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('pointer-events-none', 'opacity-0');
+                panel.classList.add('translate-x-full');
+            }
+        }
+
+        // Admin Auth & Dashboard Logic
+        function openAdminLoginModal() {
+            toggleDrawer(false);
+            const modal = document.getElementById('admin-login-modal');
+            const box = document.getElementById('admin-login-box');
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            box.classList.remove('scale-95');
+        }
+
+        function closeAdminLoginModal() {
+            const modal = document.getElementById('admin-login-modal');
+            const box = document.getElementById('admin-login-box');
+            modal.classList.add('pointer-events-none', 'opacity-0');
+            box.classList.add('scale-95');
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const user = document.getElementById('admin-user').value;
+            const pass = document.getElementById('admin-pass').value;
+            const err = document.getElementById('login-error');
+
+            if (user === 'FENTØRA' && pass === 'FENTØRA') {
+                err.classList.add('hidden');
+                closeAdminLoginModal();
+                toggleAdminDashboard(true);
+            } else {
+                err.classList.remove('hidden');
+            }
+        }
+
+        function toggleAdminDashboard(open) {
+            const modal = document.getElementById('admin-dashboard-modal');
+            const box = document.getElementById('admin-dashboard-box');
+            if (open) {
+                modal.classList.remove('pointer-events-none', 'opacity-0');
+                box.classList.remove('scale-95');
+                renderAdminProductList();
+                if (!selectedAdminProductId && products.length > 0) {
+                    selectAdminProduct(products[0].id);
+                }
+            } else {
+                modal.classList.add('pointer-events-none', 'opacity-0');
+                box.classList.add('scale-95');
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            document.getElementById('admin-content-stock').classList.add('hidden');
+            document.getElementById('admin-content-payout').classList.add('hidden');
+            document.getElementById('admin-content-orders').classList.add('hidden');
+
+            document.getElementById('admin-tab-stock').className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white';
+            document.getElementById('admin-tab-payout').className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white';
+            document.getElementById('admin-tab-orders').className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white';
+
+            document.getElementById(`admin-content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`admin-tab-${tabName}`).className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold border-b-2 border-blue-500 text-blue-400 bg-slate-900/40';
+        }
+
+        function renderAdminProductList() {
+            const list = document.getElementById('admin-product-list');
+            list.innerHTML = products.map(p => `
+                <div onclick="selectAdminProduct('${p.id}')" id="admin-prod-card-${p.id}" class="p-3 rounded-xl border border-slate-800 bg-slate-900/40 cursor-pointer hover:border-blue-500/50 transition flex items-center justify-between">
+                    <div>
+                        <div class="font-bold text-white text-xs truncate max-w-[160px]">${p.name}</div>
+                        <div class="text-[10px] text-slate-400 mono mt-0.5">$${p.price.toFixed(2)}</div>
+                    </div>
+                    <span class="px-2 py-1 rounded-md text-[10px] font-bold mono ${p.stockQueue.length > 0 ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'}">
+                        ${p.stockQueue.length}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function selectAdminProduct(productId) {
+            selectedAdminProductId = productId;
+            const product = products.find(p => p.id === productId);
+
+            // Highlight selected in list
+            document.querySelectorAll('[id^="admin-prod-card-"]').forEach(el => {
+                el.className = 'p-3 rounded-xl border border-slate-800 bg-slate-900/40 cursor-pointer hover:border-blue-500/50 transition flex items-center justify-between';
+            });
+            const activeCard = document.getElementById(`admin-prod-card-${productId}`);
+            if (activeCard) {
+                activeCard.className = 'p-3 rounded-xl border border-blue-500 bg-blue-500/10 cursor-pointer flex items-center justify-between shadow';
+            }
+
+            document.getElementById('selected-product-title').textContent = product.name;
+            document.getElementById('stock-manager-active').classList.remove('hidden');
+            renderCurrentStockList(product);
+        }
+
+        function addStockItems() {
+            if (!selectedAdminProductId) return;
+            const textarea = document.getElementById('stock-input-textarea');
+            const lines = textarea.value.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+            if (lines.length === 0) return;
+
+            const product = products.find(p => p.id === selectedAdminProductId);
+            product.stockQueue.push(...lines);
+            textarea.value = '';
+
+            renderCurrentStockList(product);
+            renderAdminProductList();
+            renderProducts();
+        }
+
+        function renderCurrentStockList(product) {
+            document.getElementById('current-stock-count').textContent = product.stockQueue.length;
+            const list = document.getElementById('current-stock-items-list');
+            if (product.stockQueue.length === 0) {
+                list.innerHTML = `<div class="text-xs text-slate-500 italic py-2">No items currently in stock.</div>`;
+                return;
+            }
+
+            list.innerHTML = product.stockQueue.map((item, idx) => `
+                <div class="flex items-center justify-between p-2 rounded-lg bg-slate-950 border border-slate-800 text-xs mono">
+                    <span class="text-slate-300 truncate max-w-[280px]">${item}</span>
+                    <button onclick="removeStockItem(${idx})" class="text-slate-500 hover:text-rose-400 px-2 transition"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function removeStockItem(index) {
+            const product = products.find(p => p.id === selectedAdminProductId);
+            if (product) {
+                product.stockQueue.splice(index, 1);
+                renderCurrentStockList(product);
+                renderAdminProductList();
+                renderProducts();
+            }
+        }
+
+        function clearProductStock() {
+            const product = products.find(p => p.id === selectedAdminProductId);
+            if (product) {
+                product.stockQueue = [];
+                renderCurrentStockList(product);
+                renderAdminProductList();
+                renderProducts();
+            }
+        }
+
+        // Payout methods
+        function selectPayoutMethod(method) {
+            currentPayoutMethod = method;
+            document.querySelectorAll('.payout-method-btn').forEach(btn => {
+                btn.className = 'payout-method-btn p-3 rounded-xl border border-slate-800 bg-slate-900 text-slate-400 text-xs font-semibold flex flex-col items-center gap-2 hover:border-slate-700';
+            });
+            document.getElementById(`payout-btn-${method}`).className = 'payout-method-btn p-3 rounded-xl border border-blue-500 bg-blue-500/10 text-white text-xs font-semibold flex flex-col items-center gap-2';
+
+            const label = document.getElementById('payout-destination-label');
+            const input = document.getElementById('payout-destination-input');
+            if (method === 'Cash App') {
+                label.textContent = 'Cash App ($Cashtag)';
+                input.placeholder = '$YourCashtag';
+            } else if (method === 'PayPal') {
+                label.textContent = 'PayPal Email Address';
+                input.placeholder = 'youremail@domain.com';
+            } else if (method === 'Crypto') {
+                label.textContent = 'Crypto Wallet Address (BTC/LTC/USDT)';
+                input.placeholder = 'Wallet Address String';
+            } else if (method === 'Bank') {
+                label.textContent = 'Bank Account / IBAN Details';
+                input.placeholder = 'Account # & Routing / IBAN';
+            }
+        }
+
+        function requestWithdrawal() {
+            const dest = document.getElementById('payout-destination-input').value.trim();
+            if (!dest) {
+                alert('Please enter a valid payout destination.');
+                return;
+            }
+            if (totalRevenue <= 0) {
+                alert('No balance available to withdraw.');
+                return;
+            }
+
+            alert(`Withdrawal request of $${totalRevenue.toFixed(2)} via ${currentPayoutMethod} to (${dest}) submitted successfully!`);
+            totalRevenue = 0.00;
+            document.getElementById('admin-balance').textContent = '$0.00';
+            document.getElementById('payout-destination-input').value = '';
+        }
+
+        function renderAdminOrders() {
+            document.getElementById('total-orders-count').textContent = `${orders.length} orders total`;
+            const tbody = document.getElementById('admin-orders-table-body');
+            if (orders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-500">No orders recorded yet.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = orders.map(o => `
+                <tr class="hover:bg-slate-900/50 transition">
+                    <td class="p-3 mono font-semibold text-blue-400">${o.id}</td>
+                    <td class="p-3 font-medium text-white">${o.product}</td>
+                    <td class="p-3 mono text-white">$${o.price.toFixed(2)}</td>
+                    <td class="p-3 mono text-emerald-300 max-w-[200px] truncate">${o.delivered}</td>
+                    <td class="p-3 text-slate-400 mono">${o.time}</td>
+                </tr>
+            `).join('');
+        }
+
+        // FAQ Toggle
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('fa-chevron-down');
+            content.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
